@@ -2,726 +2,1375 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naresh Babu M · Cloud, DevOps and e-commerce freelancer</title>
-<meta name="description" content="Naresh Babu M, freelance multi-cloud and DevOps engineer in Chennai. Websites hosted on AWS, deployment work, and e-commerce operations on Zoho and Shopify. 10% to start, 90% after delivery.">
-<meta property="og:title" content="Naresh Babu M · Cloud, DevOps and e-commerce freelancer">
-<meta property="og:description" content="Websites hosted on AWS, deployment work, and e-commerce operations on Zoho and Shopify.">
-<script>
-  /* theme before first paint */
-  (function () {
-    try {
-      var t = localStorage.getItem('theme');
-      if (!t) t = 'dark';
-      document.documentElement.setAttribute('data-theme', t);
-    } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
-    document.documentElement.classList.add('js');
-  })();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Sora:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Naresh Babu M: freelance multi-cloud and DevOps engineer, experienced in managing e-commerce with Zoho tools and Shopify.">
+<style>
+html { color-scheme: dark; }
+body { margin: 0; font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>Naresh Babu M Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: one 1080px column. Each menu item opens its own view (home, services, work,
+   process, skills, contact). Graphite ground, gold accent, emerald for live status. */
+:root {
+  --bg: #101211;
+  --surface: #181B1A;
+  --raised: #1F2322;
+  --ink: #EEEBE3;
+  --muted: #A5A49C;
+  --line: #2C312F;
+  --accent: #E2AD4F;
+  --accent-ink: #1A1405;
+  --signal: #3FC89A;
+  --chip: #232827;
+  --display: "Sora", "Segoe UI", Arial, sans-serif;
+  --body: "Inter", "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F5F4EF; --surface: #FFFFFF; --raised: #FBFAF6; --ink: #151716; --muted: #5B5E5B;
+    --line: #DEDCD3; --accent: #8A5D0B; --accent-ink: #FFFFFF; --signal: #167A5A; --chip: #ECEAE2;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F5F4EF; --surface: #FFFFFF; --raised: #FBFAF6; --ink: #151716; --muted: #5B5E5B;
+  --line: #DEDCD3; --accent: #8A5D0B; --accent-ink: #FFFFFF; --signal: #167A5A; --chip: #ECEAE2;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17.5px; line-height: 1.65; }
+html { scroll-behavior: smooth; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 25; background: var(--bg); }
+#progress { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 3px; background: linear-gradient(90deg, var(--accent), var(--signal)); transform-origin: left; transform: scaleX(0); z-index: 30; }
+.wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+p { margin: 0; }
+ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes stage { 0% { background: var(--line); transform: scale(1); } 12% { background: var(--accent); transform: scale(1.7); } 24%, 100% { background: var(--signal); transform: scale(1); } }
+@keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes chip { from { opacity: 0.2; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes drift { to { background-position: 28px 28px; } }
+@keyframes sheen { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* header */
+.top { border-bottom: 1px solid var(--line); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding-block: 16px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 0.92rem; }
+.nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 999px; transition: color 0.2s ease, background-color 0.2s ease; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+
+/* views */
+.view { padding-block: 84px 92px; scroll-margin-top: 64px; }
+.view + .view { border-top: 1px solid var(--line); }
+.tabs .view + .view { border-top: 0; }
+.view.show .stagger > * { animation: rise 0.55s ease both; animation-delay: calc(var(--n, 0) * 80ms); }
+.view.show .sec-head { animation: rise 0.5s ease both; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 30px; max-width: 44em; }
+.sec-head h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 700; letter-spacing: -0.01em; }
+.sec-head::after { content: ""; width: 72px; height: 4px; border-radius: 2px; margin-top: 8px; background: linear-gradient(90deg, var(--accent), var(--signal)); }
+.sec-head p { color: var(--muted); }
+.eyebrow { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
+
+/* home */
+#home { padding-top: 0; }
+.hero { background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 28px 28px; animation: drift 5s linear infinite; border-bottom: 1px solid var(--line); }
+.hero { position: relative; overflow: hidden; }
+.hero::before, .hero::after { content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%; pointer-events: none; opacity: 0.2; animation: glow 10s ease-in-out infinite; }
+.hero::before { right: -140px; top: -200px; background: radial-gradient(circle, var(--accent) 0%, transparent 65%); }
+.hero::after { left: -220px; bottom: -300px; background: radial-gradient(circle, var(--signal) 0%, transparent 65%); animation-delay: -5s; }
+@keyframes glow { 50% { transform: translate(-40px, 40px) scale(1.15); } }
+@keyframes shine { to { background-position: 100% 0; } }
+@keyframes bob { 50% { transform: translateY(7px); } }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; padding-block: 104px 72px; }
+.hero h1.name { font-size: clamp(2.9rem, 8.4vw, 6.2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; margin-top: 16px; background: linear-gradient(100deg, var(--ink) 0%, var(--ink) 30%, var(--accent) 62%, var(--signal) 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rise 0.7s ease 0.12s both, shine 7s ease-in-out 1s infinite alternate; }
+.tagline { margin-top: 20px; font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 2.5vw, 1.65rem); }
+.cue { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.cue::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); }
+.cue span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+.cue:hover { color: var(--accent); }
+.hero .wrap > * { min-width: 0; }
+.hero-text > * { animation: rise 0.7s ease both; }
+.hero-text > :nth-child(2) { animation-delay: 0.12s; }
+.hero-text > :nth-child(3) { animation-delay: 0.24s; }
+.hero-text > :nth-child(4) { animation-delay: 0.36s; }
+.hero-text > :nth-child(5) { animation-delay: 0.48s; }
+.typed-line { display: inline-block; color: var(--accent); min-height: 1.2em; white-space: nowrap; }
+.caret { display: inline-block; width: 3px; height: 0.9em; margin-left: 4px; background: var(--signal); vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
+.role { margin-top: 22px; font-size: clamp(1.12rem, 2vw, 1.4rem); line-height: 1.45; color: var(--muted); max-width: 32em; }
+.role strong { color: var(--ink); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1.5px solid var(--accent); transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { color: var(--accent); background: transparent; }
+
+.run { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; font-family: var(--mono); font-size: 0.84rem; animation: rise 0.8s ease 0.3s both, float 6s ease-in-out 1.2s infinite; }
+.run::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent); transform-origin: left; animation: bar 6s linear infinite; }
+.run-head { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.run-head .live { color: var(--signal); }
+.run li { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; }
+.run li + li { border-top: 1px solid var(--line); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); justify-self: center; animation: stage 6s ease infinite; }
+.run li:nth-child(2) .dot { animation-delay: 1s; }
+.run li:nth-child(3) .dot { animation-delay: 2s; }
+.run li:nth-child(4) .dot { animation-delay: 3s; }
+.run li:nth-child(5) .dot { animation-delay: 4s; }
+.run .tool { color: var(--muted); }
+
+.marquee { overflow: hidden; border-bottom: 1px solid var(--line); padding-block: 14px; }
+.track { display: flex; gap: 12px; width: max-content; animation: slide 38s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.track span { font-family: var(--mono); font-size: 0.82rem; background: var(--chip); border-radius: 6px; padding: 5px 12px; white-space: nowrap; }
+
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 44px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px; display: grid; gap: 14px; align-content: start; min-width: 0; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.panel:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 14px 30px -18px var(--accent); }
+.panel h3 { font-size: 1.3rem; }
+.panel p { color: var(--muted); }
+.panel p strong { color: var(--ink); font-weight: 600; }
+
+/* tool tiles: a monogram mark and the tool name */
+.tiles { display: flex; flex-wrap: wrap; gap: 10px; }
+.tile { display: flex; align-items: center; gap: 12px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 9px 16px 9px 9px; font-size: 0.96rem; font-weight: 500; transition: transform 0.2s ease, border-color 0.2s ease; }
+.tile i:has(.logo) { background: #FFFFFF; border-color: #E4E2DA; }
+.tile i { width: 42px !important; height: 42px !important; }
+use[href="#lg-zoho"] { fill: #E42527; } use[href="#lg-shopify"] { fill: #7AB55C; }
+use[href="#lg-amazonaws"] { fill: #232F3E; } use[href="#lg-amazonec2"] { fill: #FF9900; }
+use[href="#lg-amazons3"] { fill: #569A31; } use[href="#lg-amazoniam"] { fill: #DD344C; }
+use[href="#lg-amazonroute53"] { fill: #8C4FFF; } use[href="#lg-awselasticloadbalancing"] { fill: #8C4FFF; }
+use[href="#lg-amazoncloudwatch"] { fill: #FF4F8B; } use[href="#lg-docker"] { fill: #2496ED; }
+use[href="#lg-kubernetes"] { fill: #326CE5; } use[href="#lg-jenkins"] { fill: #D24939; }
+use[href="#lg-terraform"] { fill: #844FBA; } use[href="#lg-ansible"] { fill: #EE0000; }
+use[href="#lg-githubactions"] { fill: #2088FF; } use[href="#lg-git"] { fill: #F05032; }
+use[href="#lg-apachemaven"] { fill: #C71A36; } use[href="#lg-sonarqube"] { fill: #4E9BCD; }
+use[href="#lg-trivy"] { fill: #1904DA; } use[href="#lg-linux"] { fill: #1B1B1B; }
+use[href="#lg-ubuntu"] { fill: #E95420; } use[href="#lg-nginx"] { fill: #009639; }
+use[href="#lg-gnubash"] { fill: #4EAA25; }
+.tile:hover { transform: translateY(-3px); border-color: var(--accent); }
+.tile i { font-style: normal; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--chip); color: var(--accent); border: 1px solid var(--line); }
+.tile i .logo { width: 26px; height: 26px; fill: currentColor; }
+.tile.shop i { color: var(--signal); }
+
+.terms { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 20px; }
+.terms > * { min-width: 0; }
+.pay { border-radius: 12px; padding: 26px; border: 1px solid var(--accent); display: grid; gap: 10px; align-content: start; background: linear-gradient(110deg, var(--surface) 35%, var(--raised) 50%, var(--surface) 65%); background-size: 200% 100%; animation: sheen 7s linear infinite; }
+.pay .big { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+.pay .big b { color: var(--accent); }
+.pay p { color: var(--muted); }
+.dm h3 { font-size: 1.15rem; }
+.checks li { padding-left: 26px; position: relative; }
+.checks li + li { margin-top: 8px; }
+.checks li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 12px; height: 7px; border-left: 2px solid var(--signal); border-bottom: 2px solid var(--signal); transform: rotate(-45deg); }
+
+/* services */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.panel .points li { color: var(--ink); }
+.points li { padding-left: 18px; position: relative; max-width: 62ch; }
+.points li + li { margin-top: 7px; }
+.points li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 8px; height: 2px; background: var(--accent); }
+.note { margin-top: 22px; padding: 16px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--muted); }
+.note strong { color: var(--ink); }
+
+/* work */
+.group { font-family: var(--mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--signal); }
+.group-note { color: var(--muted); margin-top: 6px; max-width: 46em; }
+.group-block.second { margin-top: 34px; padding-top: 34px; border-top: 1px solid var(--line); }
+.job { display: grid; grid-template-columns: 210px 1fr; gap: 12px 32px; padding-block: 26px; }
+.job + .job { border-top: 1px solid var(--line); }
+.job > * { min-width: 0; }
+.job-meta { display: grid; gap: 6px; align-content: start; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.tag { justify-self: start; background: var(--chip); color: var(--accent); border-radius: 6px; padding: 2px 9px; }
+.job-body { display: grid; gap: 14px; }
+.job h3 { font-size: 1.25rem; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px 0; font-family: var(--mono); font-size: 0.8rem; }
+.flow li { background: var(--chip); border-radius: 6px; padding: 4px 10px; }
+.flow li + li { margin-left: 26px; position: relative; }
+.flow li + li::before { content: "\2192"; position: absolute; left: -20px; top: 3px; color: var(--accent); }
+.view.show .flow li { animation: chip 0.45s ease both; animation-delay: calc(var(--i, 0) * 120ms + 300ms); }
+.job-link { font-size: 0.92rem; overflow-wrap: anywhere; }
+
+/* process */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; gap: 8px; align-content: start; padding: 20px 18px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 0 0 12px 12px; min-width: 0; }
+.steps li::before { content: "Step " counter(step); font-family: var(--mono); font-size: 0.76rem; color: var(--signal); letter-spacing: 0.08em; text-transform: uppercase; }
+.steps strong { font-family: var(--display); font-size: 1.05rem; line-height: 1.25; }
+.steps span { color: var(--muted); font-size: 0.93rem; }
+
+/* skills */
+.skill-row { display: grid; grid-template-columns: 210px 1fr; gap: 10px 32px; padding-block: 20px; }
+.skill-row + .skill-row { border-top: 1px solid var(--line); }
+.skill-row > * { min-width: 0; }
+.skill-row dt { font-family: var(--display); font-weight: 600; }
+.skill-row dt small { display: block; font-family: var(--body); font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+/* contact */
+.contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+.contact > * { min-width: 0; }
+.line { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; padding-block: 12px; }
+.line + .line { border-top: 1px solid var(--line); }
+.line .label { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: block; }
+.line .value { font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.copy { font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; padding: 6px 14px; border-radius: 8px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); transition: background-color 0.2s ease, color 0.2s ease; }
+.copy:hover { background: var(--accent); color: var(--accent-ink); }
+
+footer .wrap { padding-block: 22px 40px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
+
+/* ---- 3D stage look: one dark theme, violet glow, teal highlights ---- */
+html:root, html:root[data-theme="light"], html:root:not([data-theme="dark"]) {
+  --bg: #07060B; --surface: #100E18; --raised: #171425; --ink: #F3F1FA; --muted: #A6A2B8;
+  --line: #262236; --accent: #C4A1FF; --accent-ink: #14092B; --signal: #5EEAD4; --chip: #1B1829;
+  color-scheme: dark;
+}
+#cursor-glow { position: fixed; left: 0; top: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 50%; pointer-events: none; z-index: -1; background: radial-gradient(circle, rgba(196, 161, 255, 0.16) 0%, transparent 62%); will-change: transform; }
+.top { background: rgba(7, 6, 11, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hero .wrap { grid-template-columns: 1fr 1fr; }
+.hero .eyebrow { font-size: 1rem; letter-spacing: 0.06em; text-transform: none; color: var(--accent); }
+.hero h1.name { text-transform: uppercase; font-size: clamp(2.5rem, 6vw, 4.8rem); }
+.stage { position: relative; min-height: 520px; animation: rise 0.9s ease 0.3s both; }
+.stage canvas { display: block; width: 100%; height: 520px; position: relative; z-index: 1; }
+.stage-title { position: absolute; right: 0; bottom: 4%; z-index: 2; text-align: right; pointer-events: none; font-family: var(--display); text-transform: uppercase; line-height: 0.98; }
+.stage-title small { display: block; color: var(--accent); font-size: 0.95rem; letter-spacing: 0.22em; margin-bottom: 8px; }
+.stage-title b { display: block; font-size: clamp(1.5rem, 3.2vw, 2.7rem); font-weight: 800; }
+.stage-title b + b { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.room { display: block; width: 100%; height: 620px; margin-bottom: 28px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(ellipse at 50% 100%, rgba(196, 161, 255, 0.16), transparent 62%), var(--surface); }
+.no3d .stage canvas, .no3d .balls, .no3d .room { display: none; }
+.no3d .stage { min-height: 0; }
+.no3d .stage-title { position: static; text-align: left; }
+.whatido { margin-top: 84px; }
+.whatido + .sides { margin-top: 0; }
+.stack3d { margin-top: 84px; }
+.balls { display: block; width: 100%; height: 470px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(ellipse at 50% 0%, rgba(196, 161, 255, 0.14), transparent 60%), var(--surface); cursor: grab; }
+.stack3d .hint { margin-top: 10px; color: var(--muted); font-size: 0.88rem; }
+.stack3d + .terms { margin-top: 84px; }
+
+.timeline { position: relative; display: grid; gap: 34px; padding-left: 0; }
+.timeline::before { content: ""; position: absolute; left: 249px; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: linear-gradient(180deg, var(--accent), var(--signal)); box-shadow: 0 0 18px var(--accent); }
+.timeline li { display: grid; grid-template-columns: 210px 1fr; gap: 80px; position: relative; }
+.timeline li > * { min-width: 0; }
+.timeline li::before { content: ""; position: absolute; left: 242px; top: 8px; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 16px var(--accent); }
+.t-when { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 2.4vw, 1.9rem); text-align: right; color: var(--ink); }
+.t-what { display: grid; gap: 6px; }
+.t-what h3 { font-size: 1.4rem; }
+.t-what span { color: var(--signal); font-family: var(--mono); font-size: 0.85rem; }
+.t-what p { color: var(--muted); max-width: 58ch; }
+
+#work { counter-reset: job; }
+.job { counter-increment: job; }
+.job-meta::before { content: counter(job, decimal-leading-zero); font-family: var(--display); font-weight: 800; font-size: 3rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--accent); margin-bottom: 6px; }
+.tilting { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) !important; transition: transform 0.08s linear, border-color 0.25s ease, box-shadow 0.25s ease !important; transition-delay: 0s !important; }
+.panel, .doc, .steps li { transform-style: preserve-3d; }
+
+@media (max-width: 900px) {
+  .stage { min-height: 340px; }
+  .stage canvas { height: 340px; }
+  .balls { height: 560px; }
+  .timeline::before { left: 7px; }
+  .timeline li { grid-template-columns: 1fr; gap: 6px; padding-left: 34px; }
+  .timeline li::before { left: 0; }
+  .t-when { text-align: left; }
+}
+
+/* ongoing client card with proof documents */
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--signal); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+.client { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 30px; display: grid; gap: 22px; }
+.client-top { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: center; }
+.client-top > * { min-width: 0; }
+.client-logo { display: grid; place-items: center; background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 12px; padding: 22px; transition: transform 0.25s ease; }
+.client-logo:hover { transform: translateY(-4px); }
+.client-logo img { display: block; width: 100%; height: auto; }
+.client-info { display: grid; gap: 8px; justify-items: start; }
+.client-info h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.client-info p { color: var(--muted); max-width: 60ch; }
+.ongoing { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--signal); border: 1px solid var(--signal); border-radius: 999px; padding: 4px 14px 4px 10px; }
+.ongoing b { width: 9px; height: 9px; border-radius: 50%; background: var(--signal); animation: pulse 1.8s ease-out infinite; }
+.note.policy { margin-top: 0; background: var(--raised); }
+.proof { display: grid; gap: 16px; }
+.proof-head { display: grid; gap: 6px; }
+.proof-head p { color: var(--muted); font-size: 0.93rem; max-width: 70ch; }
+.proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.doc { font: inherit; color: var(--ink); cursor: zoom-in; display: grid; gap: 10px; padding: 10px 10px 12px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; text-align: left; min-width: 0; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.doc:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 14px 30px -18px var(--accent); }
+.doc img { display: block; width: 100%; height: 230px; object-fit: cover; object-position: top; border-radius: 8px; background: #FFFFFF; }
+.doc span { font-size: 0.9rem; font-weight: 600; }
+.work-list { margin-top: 34px; }
+#viewer { position: fixed; inset: 0; z-index: 50; background: rgba(8, 9, 9, 0.9); display: grid; grid-template-rows: auto 1fr; padding: max(14px, env(safe-area-inset-top, 0px)) 14px 14px; gap: 12px; }
+#viewer[hidden] { display: none; }
+#viewer .viewer-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #EEEBE3; font-weight: 600; }
+#viewer button { font: inherit; font-weight: 600; cursor: pointer; padding: 8px 18px; border-radius: 8px; border: 1.5px solid #E2AD4F; background: transparent; color: #E2AD4F; }
+#viewer .viewer-body { overflow: auto; display: grid; justify-items: center; align-content: start; }
+#viewer img { max-width: min(100%, 900px); height: auto; border-radius: 8px; background: #FFFFFF; }
+
+/* reveal while scrolling */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; transition-delay: calc(var(--n, 0) * 80ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .panel.reveal.in:hover { transform: translateY(-5px); transition-delay: 0s; }
+.js .job .flow li { opacity: 0.2; }
+.js .job.in .flow li { animation: chip 0.45s ease both; animation-delay: calc(var(--i, 0) * 120ms + 300ms); }
+.panel h3 { font-size: 1.4rem; }
+.panel { padding: 30px; }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 56px 44px; }
+  .view { padding-block: 56px 60px; scroll-margin-top: 96px; }
+  .nav { font-size: 0.85rem; }
+  .nav a { padding: 5px 9px; }
+  .sides, .terms, .grid2, .contact, .client-top { grid-template-columns: 1fr; }
+  .client-logo { max-width: 320px; }
+  .proof-grid { grid-template-columns: 1fr 1fr; }
+  .client { padding: 20px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .job, .skill-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .steps { grid-template-columns: 1fr; } .typed-line { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
 </head>
 <body>
-
 <svg id="logo-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg-amazonaws" viewBox="0 0 24 24"><path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"/></symbol><symbol id="lg-amazoncloudwatch" viewBox="0 0 24 24"><path d="M18.454 14.905c0-1.676-1.372-3.039-3.059-3.039-1.686 0-3.058 1.363-3.058 3.039 0 1.675 1.372 3.038 3.058 3.038 1.687 0 3.059-1.363 3.059-3.038Zm.862 0c0 2.147-1.759 3.894-3.92 3.894-2.162 0-3.92-1.747-3.92-3.894 0-2.148 1.758-3.895 3.92-3.895 2.161 0 3.92 1.747 3.92 3.895Zm3.617 5.87-3.004-2.688c-.242.34-.523.649-.834.926l2.999 2.687c.256.23.654.208.885-.046a.623.623 0 0 0-.046-.88Zm-7.538-1.206c2.59 0 4.696-2.092 4.696-4.664 0-2.573-2.106-4.665-4.696-4.665-2.589 0-4.696 2.092-4.696 4.665 0 2.572 2.107 4.664 4.696 4.664Zm8.224 2.658c-.293.323-.7.487-1.107.487a1.49 1.49 0 0 1-.995-.378L18.399 19.542a5.543 5.543 0 0 1-3.004.883c-3.064 0-5.557-2.476-5.557-5.52 0-3.044 2.493-5.521 5.557-5.521 3.065 0 5.558 2.477 5.558 5.52 0 .874-.21 1.697-.576 2.432l3.133 2.803c.608.546.657 1.482.11 2.088ZM3.977 7.454c0 .222.014.444.04.659a.426.426 0 0 1-.352.473C2.605 8.858.862 9.681.862 12.148c0 1.863 1.034 2.892 1.902 3.427.297.185.647.284 1.017.288l5.195.005v.856l-5.2-.005a2.815 2.815 0 0 1-1.469-.418C1.447 15.77 0 14.524 0 12.148c0-2.864 1.971-3.923 3.129-4.297a6.093 6.093 0 0 1-.013-.397c0-2.34 1.598-4.767 3.716-5.645 2.478-1.031 5.104-.52 7.022 1.367a7.048 7.048 0 0 1 1.459 2.116 2.79 2.79 0 0 1 1.78-.644c1.287 0 2.735.97 2.993 3.092 1.205.276 3.751 1.24 3.751 4.441 0 1.278-.403 2.333-1.199 3.137l-.614-.6c.632-.638.952-1.491.952-2.537 0-2.8-2.36-3.495-3.374-3.664a.43.43 0 0 1-.353-.496c-.141-1.738-1.18-2.517-2.156-2.517-.616 0-1.193.298-1.584.818a.431.431 0 0 1-.75-.111c-.353-.971-.861-1.788-1.511-2.426-1.663-1.636-3.936-2.079-6.084-1.186-1.787.74-3.187 2.873-3.187 4.855Z"/></symbol><symbol id="lg-amazonec2" viewBox="0 0 24 24"><path d="M6.429 17.571h10.714V6.857H6.429v10.714ZM18 6.857h1.714v.857H18V9.43h1.714v.857H18v1.285h1.714v.858H18v1.714h1.714V15H18v1.714h1.714v.857H18v.059a.8.8 0 0 1-.799.799h-.058v1.714h-.857v-1.714H14.57v1.714h-.857v-1.714H12.43v1.714h-.858v-1.714H9.857v1.714H9v-1.714H7.286v1.714h-.857v-1.714H6.37a.8.8 0 0 1-.799-.8v-.058H4.286v-.857H5.57V15H4.286v-.857H5.57v-1.714H4.286v-.858H5.57v-1.285H4.286v-.857H5.57V7.714H4.286v-.857H5.57V6.8a.8.8 0 0 1 .8-.799h.058V4.286h.857V6H9V4.286h.857V6h1.714V4.286h.858V6h1.285V4.286h.857V6h1.715V4.286h.857V6h.058a.8.8 0 0 1 .799.799v.058ZM12.429 23.09a.054.054 0 0 1-.054.053H.91a.053.053 0 0 1-.053-.053V11.625c0-.03.024-.054.053-.054h2.52v-.857H.91a.911.911 0 0 0-.91.91V23.09c0 .502.408.91.91.91h11.465a.91.91 0 0 0 .91-.91V21h-.856ZM24 .91v11.465a.91.91 0 0 1-.91.91h-2.52v-.856h2.519a.054.054 0 0 0 .053-.054V.91a.053.053 0 0 0-.053-.053H11.625a.053.053 0 0 0-.054.053v2.52h-.857V.91c0-.502.409-.91.91-.91H23.09a.91.91 0 0 1 .91.91Z"/></symbol><symbol id="lg-amazoniam" viewBox="0 0 24 24"><path d="M24 3.4286v17.1428c0 .2572-.1714.4286-.4286.4286H.4286C.1714 21 0 20.8286 0 20.5714V3.4286C0 3.1714.1714 3 .4286 3h23.1428c.2572 0 .4286.1714.4286.4286ZM.8571 20.1429H23.143V3.857H.857Zm12.8572-5.5715h6.4286v.8572h-6.4286ZM19.2857 12h2.1429v.8571h-2.1429zm-5.5714 0h3.4286v.8571h-3.4286ZM2.1429 18.4286v-6.8572q0-.1714.1285-.3.1286-.1285.3-.1285h.8572v-3c0-1.5 1.5428-2.7 3.4285-2.7 1.8858 0 3.4286 1.2 3.4286 2.7v3h.8572c.2571 0 .4285.2142.4285.4285v6.8572q0 .1714-.1285.3-.1286.1285-.3.1285H2.5714c-.2571 0-.4285-.2142-.4285-.4285zM3 18h7.7143v-1.7143H9v-.8571h1.7143v-1.2857H9v-.8572h1.7143V12H3Zm5.1429-3.4286c0 .5572-.3429 1.0286-.8572 1.2v.9429h-.8571v-.9429c-.5143-.1714-.8572-.6428-.8572-1.2 0-.6857.6-1.2857 1.2857-1.2857.7286 0 1.2858.6 1.2858 1.2857zM4.2857 11.143h5.1429v-3c0-.9858-1.2-1.8429-2.5715-1.8429-1.3714 0-2.5714.8571-2.5714 1.8429Zm3 3.4285c0-.2143-.1714-.4285-.4286-.4285-.2142 0-.4285.2142-.4285.4285 0 .2572.2143.4286.4285.4286.2572 0 .4286-.1714.4286-.4286Zm13.2857-5.1428h.8572v.8571h-.8572zm-6.8571 0h4.7143v.8571h-4.7143z"/></symbol><symbol id="lg-amazonroute53" viewBox="0 0 24 24"><path d="M24 15.7664c0 2.8715-2.3571 5.0143-6.3 5.7-2.9571.5572-5.4 2.4-5.4429 2.4429q-.1285.0857-.2571.0857t-.2571-.0857C11.7 23.8664 9.257 22.0236 6.3 21.4664c-3.9429-.6857-6.3-2.8285-6.3-5.7 0-1.7571.6857-2.9143 1.2857-3.9428.5143-.9.9857-1.6715.9857-2.7429 0-2.2714-1.7571-3.7714-1.8-3.7714Q.343 5.1807.3 5.0093q0-.1714.1286-.3C.4286 4.6664 3.257 1.2807 3.9.3807c.0857-.0857.1714-.1714.3-.1714s.2571.0428.3429.1286c1.1142 1.1571 2.3571 1.8 3.6 1.8 1.3714 0 2.4857-.6 3.5142-1.9715.1715-.2143.5143-.2143.6858 0C13.3714 1.538 14.4857 2.138 15.857 2.138c1.2429 0 2.4858-.6429 3.6-1.8.0858-.0858.2143-.1286.3429-.1286s.2143.0857.3.1714c.6429.9 3.4714 4.2857 3.4714 4.3286q.1286.1286.1286.3-.0429.1714-.1714.3c-.0429 0-1.8 1.5-1.8 3.7714 0 1.0714.4714 1.8429.9857 2.7429.6 1.0285 1.2857 2.1857 1.2857 3.9428Zm-.8571 0c0-1.5-.6-2.5285-1.1572-3.5143-.5571-.9-1.1143-1.8857-1.1143-3.1714 0-2.1 1.2-3.5571 1.8-4.1571-.6428-.7286-2.1857-2.6572-2.9571-3.6429C18.557 2.395 17.1857 2.995 15.857 2.995c-1.5 0-2.7428-.6-3.8571-1.8857C10.8857 2.395 9.6429 2.995 8.1429 2.995c-1.3286 0-2.7-.6-3.8572-1.7143-.7714.9857-2.3143 2.9143-2.9571 3.6429.6.6 1.8 2.0571 1.8 4.1571 0 1.2857-.5572 2.2714-1.1143 3.1714C1.457 13.238.857 14.2664.857 15.7664c0 .9.3858 3.9429 5.5715 4.8857 2.6143.4715 4.8428 1.8858 5.5714 2.4.7286-.5142 2.9571-1.9285 5.5714-2.4 5.1857-.9428 5.5715-3.9857 5.5715-4.8857zm-2.5715-2.6571c.5572.9857.9 1.6286.9 2.6571 0 2.3143-3.2143 3.0429-4.2 3.2143-2.0571.3857-3.9 1.2857-5.0571 1.9714q-.0857.0429-.2143.0429t-.2143-.0429c-1.1571-.6857-3-1.5857-5.0571-1.9714-.9857-.1714-4.2-.9-4.2-3.2143 0-1.0285.3428-1.6714.9-2.6571.6-1.0286 1.3285-2.3143 1.3285-4.0286 0-1.3714-.3857-2.6571-1.1142-3.8571-.0858-.1715-.0858-.3857.0428-.5143q.3-.3857.6429-.8143c.1285-.1714.3857-.2143.5571-.1286 1.0714.6 2.1429.9 3.2572.9 1.3714 0 2.5285-.3857 3.6-1.1143.1714-.0857.3428-.0857.5142 0 1.0715.7286 2.2286 1.1143 3.6 1.1143 1.1143 0 2.1858-.3 3.2572-.9.1714-.0857.4286-.0428.5571.1286q.3429.4286.6429.8143c.1286.1286.1286.3428.0428.5143-.7285 1.2-1.1142 2.4857-1.1142 3.8571 0 1.7143.7285 3 1.3285 4.0286zm.0429 2.6571c0-.7714-.2572-1.3285-.8143-2.2285-.6429-1.1143-1.4143-2.4858-1.4143-4.4572 0-1.4571.3429-2.7857 1.0714-4.0714q-.1285-.1714-.2571-.3c-1.0714.5143-2.1857.8143-3.3429.8143-1.4142 0-2.7-.3857-3.8571-1.1143-1.1571.7286-2.4429 1.1143-3.8571 1.1143q-1.7143 0-3.3429-.8143-.1286.1286-.2571.3c.7285 1.2857 1.0714 2.6143 1.0714 4.0714 0 1.9714-.7714 3.3429-1.4143 4.4572-.5571.9-.8143 1.4571-.8143 2.2285 0 1.6715 2.9143 2.2715 3.4714 2.4 2.1.3857 3.9 1.2 5.1429 1.8857 1.2429-.6857 3.0429-1.5 5.1429-1.8857.5571-.1285 3.4714-.7285 3.4714-2.4zm-4.8857-3.4714q.4714.4286.4714 1.1571 0 .8143-.5571 1.2858-.6.4714-1.5858.4714-.7714 0-1.5-.3v-.6857q.9.3 1.5.3.6429 0 .9858-.2572.3-.3.3-.8143 0-.9857-1.2429-.9857-.3857 0-.7714.0429v-.5572l1.7143-1.8428h-2.4v-.6857h3.3v.6428l-1.6715 1.8h.1714q.8143 0 1.2858.4286zm-4.7572-.1714q.4715.4714.4715 1.2857t-.5572 1.3286q-.6.4714-1.5428.4714-.8143 0-1.5858-.3v-.6857q.9429.3 1.5858.3.6 0 .9428-.2572.3429-.3.3429-.8143 0-.6-.3-.8571-.3429-.2571-1.0286-.2571-.5143 0-1.2857.0857v-.5572l.1714-2.4428h3v.6857H8.8714l-.1285 1.6286q.4714-.043.8142-.043.9 0 1.4143.4287z"/></symbol><symbol id="lg-amazons3" viewBox="0 0 24 24"><path d="M20.913 13.147l.12-.895c.947.576 1.258.922 1.354 1.071-.16.031-.562.046-1.474-.176zm-2.174 7.988a.547.547 0 0 0-.005.073c0 .084-.207.405-1.124.768a10.28 10.28 0 0 1-1.438.432c-1.405.325-3.128.504-4.853.504-4.612 0-7.412-1.184-7.412-1.704a.547.547 0 0 0-.005-.073L1.81 5.602c.135.078.28.154.432.227.042.02.086.038.128.057.134.062.272.122.417.18l.179.069c.154.058.314.114.478.168.043.013.084.029.13.043.207.065.423.127.646.187l.176.044c.175.044.353.087.534.127a23.414 23.414 0 0 0 .843.17l.121.023c.252.045.508.085.768.122.071.011.144.02.216.03.2.027.4.053.604.077l.24.027c.245.026.49.05.74.07l.081.009c.275.022.552.04.83.056l.233.012c.21.01.422.018.633.025a33.088 33.088 0 0 0 2.795-.026l.232-.011c.278-.016.555-.034.83-.056l.08-.008c.25-.02.497-.045.742-.072l.238-.026c.205-.024.408-.05.609-.077.07-.01.141-.019.211-.03.261-.037.519-.078.772-.122l.111-.02c.215-.04.427-.082.634-.125l.212-.047c.186-.041.368-.085.546-.13l.166-.042c.225-.06.444-.122.654-.189.04-.012.077-.026.115-.038a10.6 10.6 0 0 0 .493-.173c.058-.021.114-.044.17-.066.15-.06.293-.12.43-.185.038-.017.079-.034.116-.052.153-.073.3-.15.436-.228l-.976 7.245c-2.488-.78-5.805-2.292-7.311-3a1.09 1.09 0 0 0-1.088-1.085c-.6 0-1.088.489-1.088 1.088 0 .6.488 1.089 1.088 1.089.196 0 .378-.056.537-.148 1.72.812 5.144 2.367 7.715 3.15zm-7.42-20.047c5.677 0 9.676 1.759 9.75 2.736l-.014.113c-.01.033-.031.067-.048.101-.015.028-.026.057-.047.087-.024.033-.058.068-.09.102-.028.03-.051.06-.084.09-.038.035-.087.07-.133.105-.04.03-.074.06-.119.091-.053.036-.116.071-.177.107-.05.03-.095.06-.15.09-.068.036-.147.073-.222.11-.059.028-.114.057-.177.085-.084.038-.177.074-.268.111-.068.027-.13.054-.203.082-.097.036-.205.072-.31.107-.075.026-.148.053-.228.079-.111.035-.233.069-.35.103-.085.024-.165.05-.253.073-.124.034-.258.065-.389.098-.093.022-.181.046-.278.068-.139.032-.287.061-.433.091-.098.02-.191.041-.293.06-.155.03-.32.057-.482.084-.1.018-.198.036-.302.052-.166.026-.342.048-.515.072-.11.014-.213.03-.325.044-.181.023-.372.041-.56.06-.11.012-.218.025-.332.036-.188.016-.386.029-.58.043-.122.009-.24.02-.364.028-.207.012-.422.02-.635.028-.12.005-.234.012-.354.016a35.605 35.605 0 0 1-2.069 0c-.12-.004-.234-.011-.352-.016-.214-.008-.43-.016-.637-.028-.122-.008-.238-.02-.36-.027-.195-.015-.394-.028-.584-.044-.11-.01-.215-.024-.324-.035-.19-.02-.384-.038-.568-.06l-.315-.044c-.176-.024-.355-.046-.525-.073-.1-.015-.192-.033-.29-.05-.167-.028-.335-.055-.494-.086-.096-.018-.183-.038-.276-.056-.151-.032-.305-.062-.45-.095-.09-.02-.173-.043-.26-.064-.138-.034-.277-.067-.407-.102-.082-.022-.157-.046-.235-.069a11.75 11.75 0 0 1-.368-.108c-.075-.024-.141-.049-.213-.073-.11-.037-.223-.075-.325-.113-.067-.025-.125-.051-.188-.077-.096-.038-.195-.076-.282-.115-.06-.027-.11-.054-.166-.08-.08-.039-.162-.077-.233-.116-.052-.028-.094-.055-.142-.084-.063-.038-.13-.075-.185-.113-.043-.029-.075-.058-.113-.086-.048-.037-.098-.073-.139-.11-.032-.029-.054-.057-.08-.087-.033-.035-.069-.07-.093-.104-.02-.03-.031-.058-.046-.086-.018-.035-.039-.068-.049-.102l-.015-.113c.076-.977 4.074-2.736 9.748-2.736zm12.182 12.124c-.118-.628-.84-1.291-2.31-2.128l.963-7.16a.531.531 0 0 0 .005-.073C22.16 1.581 16.447 0 11.32 0 6.194 0 .482 1.581.482 3.851a.58.58 0 0 0 .005.072L2.819 21.25c.071 2.002 5.236 2.75 8.5 2.75 1.805 0 3.615-.188 5.098-.531.598-.138 1.133-.3 1.592-.48 1.18-.467 1.789-1.053 1.813-1.739l.945-7.018c.557.131 1.016.197 1.389.197.54 0 .902-.137 1.134-.413a.956.956 0 0 0 .21-.804Z"/></symbol><symbol id="lg-ansible" viewBox="0 0 24 24"><path d="M10.617 11.473l4.686 3.695-3.102-7.662zM12 0C5.371 0 0 5.371 0 12s5.371 12 12 12 12-5.371 12-12S18.629 0 12 0zm5.797 17.305c-.011.471-.403.842-.875.83-.236 0-.416-.09-.664-.293l-6.19-5-2.079 5.203H6.191L11.438 5.44c.124-.314.427-.52.764-.506.326-.014.63.189.742.506l4.774 11.494c.045.111.08.234.08.348-.001.009-.001.009-.001.023z"/></symbol><symbol id="lg-apachemaven" viewBox="0 0 24 24"><path d="M4.237.001c-.312-.013-.665.072-.828.457-.158.374-.283 1.188-.34 2.276l1.223.591c-.02-.737.007-1.43.076-2.066-.026.299-.056.96.006 2.039.019.342.049.725.088 1.15.002.024.002.047.007.069a45.485 45.485 0 0 0 .309 2.412c.057.368.126.752.195 1.16l-.01.01c.014.01.015.018.014.023l.03.16c.03.162.06.328.093.494l.108.553.056.289a61.72 61.72 0 0 0 .457 2.068c.09.382.186.78.287 1.186.098.386.199.783.309 1.193.096.362.199.735.303 1.117.003.018.012.036.015.055a145.826 145.826 0 0 0 .34 1.185l.049.174c.078.261.158.533.242.805a4.2 4.2 0 0 1-.293-.135l-.19-.654c-.02-.077-.042-.148-.062-.225l-.002-.004-.004-.002c-.087-.3-.17-.607-.257-.916-.023-.087-.044-.173-.069-.263l-.314-1.178c-.1-.381-.194-.765-.29-1.154-.094-.39-.185-.78-.277-1.172-.093-.401-.181-.8-.265-1.203-.085-.396-.161-.798-.24-1.193a50.315 50.315 0 0 1-.211-1.17c-.004-.013-.006-.03-.01-.041l.004-.002c-.057-.386-.116-.77-.174-1.15a60.905 60.905 0 0 1-.154-1.204 27.447 27.447 0 0 1-.172-2.41l-1.22-.59c-.004.074-.01.15-.013.23-.012.294-.02.605-.023.93a45.3 45.3 0 0 0 .006 1.157c.009.37.025.755.045 1.148.02.336.042.675.07 1.022l.002.039.006.004c.003.023.007.05.006.076.033.368.064.739.107 1.115a34.493 34.493 0 0 0 .303 2.125c.01.064.024.131.035.195a23.418 23.418 0 0 0 .547 2.32c.07.237.14.464.21.68.063.182.13.365.194.545.155.422.327.832.512 1.232l.006.004a.318.318 0 0 0 .02.05c.225.485.475.95.755 1.395.01.013.02.033.03.047-.455-.183-1.259-.098-1.253-.097.83.288 1.557.64 2.016 1.175-.183.2-.523.352-.953.477.594.064.924-.039 1.045-.092-.31.26-.483.732-.635 1.24.35-.57.696-.949 1.033-1.094.078.258.162.524.244.788A147.532 147.532 0 0 0 5.157 24a.56.56 0 0 0 .43-.312c.13-.282.83-1.775 1.908-3.875.413 1.303.88 2.679 1.386 4.109a.494.494 0 0 0 .076-.465 103.735 103.735 0 0 1-1.308-3.945c.154-.299.316-.612.484-.932.125.04.255.094.389.155.203.186.352.491.482.84a1.515 1.515 0 0 0-.334-1.098c1.335.258 2.547.09 3.287-.81a3.97 3.97 0 0 0 .192-.258c-.325.304-.682.404-1.313.273.996-.281 1.523-.617 2.035-1.22.12-.145.244-.303.371-.48-.943.722-1.927.822-2.9.493l-.045-.018c.914.02 2.203-.474 3.092-1.189.41-.33.796-.73 1.17-1.21.28-.359.55-.76.82-1.216.234-.393.468-.824.7-1.293a2.83 2.83 0 0 1-.74.137l-.144.008c-.048.002-.093 0-.146.002.885-.198 1.5-.74 1.994-1.447-.24.117-.628.262-1.07.297-.058.006-.12.006-.182.006-.013-.002-.028 0-.047-.002.306-.078.574-.178.81-.309a3.363 3.363 0 0 0 .358-.236c.044-.037.088-.07.13-.106.099-.086.193-.18.28-.287.028-.034.056-.063.08-.098.036-.05.073-.098.104-.146a8.388 8.388 0 0 0 .51-.828c.015-.031.032-.057.046-.088.04-.084.08-.16.11-.227.042-.099.074-.179.092-.238a.515.515 0 0 1-.108.051c-.273.112-.727.187-1.086.201-.004 0-.008 0-.013.004h-.067c.72-.214 1.067-.45 1.422-.818a13.883 13.883 0 0 0 1.154-1.428c.264-.37.505-.738.692-1.072a6.5 6.5 0 0 0 .298-.592c.066-.157.122-.305.172-.45-.466.01-.986.011-1.48 0 .495.01 1.015.007 1.484-.005.5-1.485.063-2.262.063-2.262s-.526-1.212-1.4-.851c-.426.175-1.172.73-2.083 1.56l.514 1.45a17.561 17.561 0 0 1 1.703-1.602c-.257.22-.807.726-1.615 1.644-.256.29-.537.624-.844.997-.017.02-.035.038-.047.06a51.435 51.435 0 0 0-1.666 2.187c-.248.34-.498.704-.765 1.088h-.016c.002.02-.004.028-.01.032l-.101.152c-.104.155-.213.31-.318.47l-.352.534c-.061.09-.124.181-.186.277-.184.282-.367.573-.558.873a97.351 97.351 0 0 0-1.428 2.338 96.866 96.866 0 0 0-1.341 2.343c-.012.017-.02.04-.034.057a197.256 197.256 0 0 0-.668 1.223l-.097.181c-.17.318-.346.642-.52.979 0 .004-.005.008-.006.013-.026.048-.05.093-.072.141-.117.222-.218.424-.45.87a1.352 1.352 0 0 0-.233-.182l.345-.65c.047-.089.096-.177.143-.27l.04-.077.546-1.001.13-.233v-.006l-.001-.006c.169-.31.345-.62.52-.94.051-.087.102-.173.153-.265.224-.395.454-.794.684-1.197a91.685 91.685 0 0 1 2.135-3.504c.247-.386.503-.77.754-1.152.092-.138.182-.272.279-.41a72.9 72.9 0 0 1 .48-.701c.007-.012.019-.024.026-.037h.006c.26-.356.517-.713.773-1.065.278-.373.554-.735.83-1.09a31.075 31.075 0 0 1 1.777-2.075l-.515-1.446c-.06.057-.126.116-.192.178a32.37 32.37 0 0 0-.758.729c-.295.294-.597.606-.912.935a46.032 46.032 0 0 0-1.632 1.838l-.03.033.002.008c-.017.02-.033.044-.054.064-.266.323-.538.649-.801.985a39.105 39.105 0 0 0-1.445 1.95c-.043.06-.085.126-.127.186a26.458 26.458 0 0 0-1.403 2.303c-.13.247-.256.485-.37.715-.096.195-.187.395-.278.591-.21.463-.398.93-.566 1.399l.002.006a.36.36 0 0 0-.026.058c-.108.303-.203.608-.29.914-.14.174-.302.325-.483.46a3.505 3.505 0 0 0-.131-.153 5.148 5.148 0 0 0 .824-2.211 6.4 6.4 0 0 0-.016-1.488c-.046-.4-.126-.82-.238-1.274-.097-.393-.217-.81-.363-1.248-.091.185-.22.367-.379.545l-.086.094c-.029.032-.06.06-.092.094.434-.674.486-1.397.358-2.148a2.722 2.722 0 0 1-.49.85c-.033.038-.072.077-.11.116-.01.007-.019.018-.033.028.144-.24.25-.467.318-.698a1.29 1.29 0 0 0 .04-.146 2.85 2.85 0 0 0 .038-.225l.018-.146a2.11 2.11 0 0 0-.002-.354c-.003-.04-.004-.076-.01-.113-.01-.055-.016-.105-.027-.154a7.416 7.416 0 0 0-.193-.84c-.01-.028-.015-.056-.026-.084-.027-.079-.048-.149-.072-.209a2.1 2.1 0 0 0-.09-.209.455.455 0 0 1-.035.1c-.102.24-.34.57-.557.8-.003.003-.007.005-.007.01l-.04.043c.318-.58.39-.946.385-1.398a12.274 12.274 0 0 0-.16-1.615 10.68 10.68 0 0 0-.232-1.104 5.853 5.853 0 0 0-.18-.558 6.337 6.337 0 0 0-.172-.391 26.18 26.18 0 0 0 .002-.004C5.576.341 4.82.124 4.82.124s-.27-.11-.582-.123zm3.38 15.783l.032.082v.002c-.06.033-.116.067-.178.097-.012.004-.024.012-.039.018a2.41 2.41 0 0 0 .186-.2zm-.603 1.626c.13.136.25.242.354.32l.07.227a1.866 1.866 0 0 0-.246.053l-.03-.098c-.024-.084-.048-.17-.076-.257l-.021-.073zm.26.875a2.34 2.34 0 0 1 .271.01l.07.229a.778.778 0 0 1 .247-.004l-.326.627a127.643 127.643 0 0 1-.262-.862z"/></symbol><symbol id="lg-awselasticloadbalancing" viewBox="0 0 24 24"><path d="M7.2 18.24C3.76 18.24.96 15.44.96 12s2.8-6.24 6.24-6.24 6.24 2.8 6.24 6.24-2.8 6.24-6.24 6.24m14.4 2.88c0 1.059-.861 1.92-1.92 1.92a1.92 1.92 0 0 1-1.92-1.92c0-1.059.861-1.92 1.92-1.92s1.92.861 1.92 1.92M19.68.96c1.059 0 1.92.861 1.92 1.92s-.861 1.92-1.92 1.92a1.92 1.92 0 0 1-1.92-1.92c0-1.059.861-1.92 1.92-1.92m1.44 9.12c1.059 0 1.92.861 1.92 1.92s-.861 1.92-1.92 1.92A1.92 1.92 0 0 1 19.2 12c0-1.059.861-1.92 1.92-1.92m-6.744 2.4h3.907a2.88 2.88 0 0 0 2.837 2.4A2.883 2.883 0 0 0 24 12a2.883 2.883 0 0 0-2.88-2.88 2.88 2.88 0 0 0-2.837 2.4h-3.907a7.1 7.1 0 0 0-.661-2.566l4.26-3.759a2.86 2.86 0 0 0 1.705.565 2.883 2.883 0 0 0 2.88-2.88A2.883 2.883 0 0 0 19.68 0a2.883 2.883 0 0 0-2.88 2.88c0 .603.187 1.162.504 1.625L13.24 8.092A7.2 7.2 0 0 0 7.2 4.8C3.23 4.8 0 8.03 0 12s3.23 7.2 7.2 7.2a7.2 7.2 0 0 0 6.039-3.292l4.065 3.587a2.86 2.86 0 0 0-.504 1.625A2.883 2.883 0 0 0 19.68 24a2.883 2.883 0 0 0 2.88-2.88 2.883 2.883 0 0 0-2.88-2.88 2.86 2.86 0 0 0-1.706.565l-4.26-3.759c.371-.789.601-1.654.662-2.566"/></symbol><symbol id="lg-docker" viewBox="0 0 24 24"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></symbol><symbol id="lg-git" viewBox="0 0 24 24"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></symbol><symbol id="lg-githubactions" viewBox="0 0 24 24"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></symbol><symbol id="lg-gnubash" viewBox="0 0 24 24"><path d="M21.038,4.9l-7.577-4.498C13.009,0.134,12.505,0,12,0c-0.505,0-1.009,0.134-1.462,0.403L2.961,4.9 C2.057,5.437,1.5,6.429,1.5,7.503v8.995c0,1.073,0.557,2.066,1.462,2.603l7.577,4.497C10.991,23.866,11.495,24,12,24 c0.505,0,1.009-0.134,1.461-0.402l7.577-4.497c0.904-0.537,1.462-1.529,1.462-2.603V7.503C22.5,6.429,21.943,5.437,21.038,4.9z M15.17,18.946l0.013,0.646c0.001,0.078-0.05,0.167-0.111,0.198l-0.383,0.22c-0.061,0.031-0.111-0.007-0.112-0.085L14.57,19.29 c-0.328,0.136-0.66,0.169-0.872,0.084c-0.04-0.016-0.057-0.075-0.041-0.142l0.139-0.584c0.011-0.046,0.036-0.092,0.069-0.121 c0.012-0.011,0.024-0.02,0.036-0.026c0.022-0.011,0.043-0.014,0.062-0.006c0.229,0.077,0.521,0.041,0.802-0.101 c0.357-0.181,0.596-0.545,0.592-0.907c-0.003-0.328-0.181-0.465-0.613-0.468c-0.55,0.001-1.064-0.107-1.072-0.917 c-0.007-0.667,0.34-1.361,0.889-1.8l-0.007-0.652c-0.001-0.08,0.048-0.168,0.111-0.2l0.37-0.236 c0.061-0.031,0.111,0.007,0.112,0.087l0.006,0.653c0.273-0.109,0.511-0.138,0.726-0.088c0.047,0.012,0.067,0.076,0.048,0.151 l-0.144,0.578c-0.011,0.044-0.036,0.088-0.065,0.116c-0.012,0.012-0.025,0.021-0.038,0.028c-0.019,0.01-0.038,0.013-0.057,0.009 c-0.098-0.022-0.332-0.073-0.699,0.113c-0.385,0.195-0.52,0.53-0.517,0.778c0.003,0.297,0.155,0.387,0.681,0.396 c0.7,0.012,1.003,0.318,1.01,1.023C16.105,17.747,15.736,18.491,15.17,18.946z M19.143,17.859c0,0.06-0.008,0.116-0.058,0.145 l-1.916,1.164c-0.05,0.029-0.09,0.004-0.09-0.056v-0.494c0-0.06,0.037-0.093,0.087-0.122l1.887-1.129 c0.05-0.029,0.09-0.004,0.09,0.056V17.859z M20.459,6.797l-7.168,4.427c-0.894,0.523-1.553,1.109-1.553,2.187v8.833 c0,0.645,0.26,1.063,0.66,1.184c-0.131,0.023-0.264,0.039-0.398,0.039c-0.42,0-0.833-0.114-1.197-0.33L3.226,18.64 c-0.741-0.44-1.201-1.261-1.201-2.142V7.503c0-0.881,0.46-1.702,1.201-2.142l7.577-4.498c0.363-0.216,0.777-0.33,1.197-0.33 c0.419,0,0.833,0.114,1.197,0.33l7.577,4.498c0.624,0.371,1.046,1.013,1.164,1.732C21.686,6.557,21.12,6.411,20.459,6.797z"/></symbol><symbol id="lg-jenkins" viewBox="0 0 24 24"><path d="M2.872 24h-.975a3.866 3.866 0 01-.07-.197c-.215-.666-.594-1.49-.692-2.154-.146-.984.78-1.039 1.374-1.465.915-.66 1.635-1.025 2.627-1.62.295-.179 1.182-.624 1.281-.829.201-.408-.345-.982-.49-1.3-.225-.507-.345-.937-.376-1.435-.824-.13-1.455-.627-1.844-1.185-.63-.925-1.066-2.635-.525-3.936.045-.103.254-.305.285-.463.06-.308-.105-.72-.12-1.048-.06-1.692.284-3.15 1.425-3.66.463-1.84 2.113-2.453 3.673-3.367.58-.342 1.224-.562 1.89-.807 2.372-.877 6.027-.712 7.994.783.836.633 2.176 1.97 2.656 2.939 1.262 2.555 1.17 6.825.287 9.934-.12.421-.29 1.032-.533 1.533-.168.35-.689 1.05-.625 1.36.064.314 1.19 1.17 1.432 1.395.434.422 1.26.975 1.324 1.5.07.557-.248 1.336-.41 1.875-.217.721-.436 1.441-.654 2.131H2.87zm11.104-3.54c-.545-.3-1.361-.622-2.065-.757-.87-.164-.78 1.188-.75 1.994.03.643.36 1.316.51 1.744.076.197.09.41.256.449.3.068 1.29-.326 1.575-.479.6-.328 1.064-.844 1.574-1.189.016-.17.016-.34.03-.508a2.648 2.648 0 00-1.095-.277c.314-.15.75-.15 1.035-.332l.016-.193c-.496-.03-.69-.254-1.021-.436zm7.454 2.935a17.78 17.78 0 00.465-1.752c.06-.287.215-.918.178-1.176-.059-.459-.684-.799-1.004-1.086-.584-.525-.95-.975-1.56-1.469-.249.375-.78.615-.983.914 1.447-.689 1.71 2.625 1.141 3.69.09.329.391.45.514.735l-.086.166h1.29c.013 0 .03 0 .044.014zm-6.634-.012c-.05-.074-.1-.135-.15-.209l-.301.195h.45zm2.77 0c.008-.209.018-.404.03-.598-.53.029-.825-.48-1.196-.527-.324-.045-.6.361-1.02.195-.095.105-.183.227-.284.316.154.18.295.375.424.584h.815c.014-.164.135-.285.3-.285.165 0 .284.121.284.27h.66zm2.116 0c-.314-.479-.947-.898-1.68-.555l-.03.541h1.71zm-8.51 0l-.104-.344c-.225-.72-.36-1.26-.405-1.68-.914-.436-1.875-.87-2.654-1.426-.15-.105-1.109-1.35-1.23-1.305-1.739.676-3.359 1.86-4.814 2.984.256.557.48 1.141.69 1.74h8.505zm8.265-2.113c-.029-.512-.164-1.56-.48-1.74-.66-.39-1.846.78-2.34.943.045.15.135.271.15.48.285-.074.645-.029.898.092-.299.03-.629.03-.824.164-.074.195.016.48-.029.764.69.197 1.5.303 2.385.332.164-.227.225-.645.211-1.082zm-4.08-.36c-.044.375.046.51.12.943 1.26.391 1.034-1.74-.135-.959zM8.76 19.5c-.45.457 1.27 1.082 1.814 1.115 0-.29.165-.564.135-.77-.65-.118-1.502-.042-1.945-.347zm5.565.215c0 .043-.061.03-.068.064.58.451 1.014.545 1.802.51.354-.262.67-.563 1.043-.807-.855.074-1.931.607-2.774.23zm3.42-17.726c-1.606-.906-4.35-1.591-6.076-.731-1.38.692-3.27 1.84-3.899 3.292.6 1.402-.166 2.686-.226 4.109-.018.757.36 1.42.391 2.242-.2.338-.825.38-1.26.356-.146-.729-.4-1.549-1.155-1.63-1.064-.116-1.845.764-1.89 1.683-.06 1.08.833 2.864 2.085 2.745.488-.046.608-.54 1.139-.54.285.57-.445.75-.523 1.154-.016.105.06.511.104.705.233.944.744 2.16 1.245 2.88.635.9 1.884 1.051 3.229 1.141.24-.525 1.125-.48 1.706-.346-.691-.27-1.336-.945-1.875-1.529-.615-.676-1.23-1.41-1.261-2.28 1.155 1.604 2.1 3 4.2 3.704 1.59.525 3.45-.254 4.664-1.109.51-.359.811-.93 1.17-1.439 1.35-1.936 1.98-4.71 1.846-7.394-.06-1.111-.06-2.221-.436-2.955-.389-.781-1.695-1.471-2.475-.781-.15-.764.63-1.23 1.545-.96-.66-.854-1.336-1.858-2.266-2.384zM13.58 14.896c.615 1.544 2.724 1.363 4.505 1.323-.084.194-.256.435-.465.515-.57.232-2.145.408-2.937-.012-.506-.27-.824-.873-1.102-1.227-.137-.172-.795-.608-.012-.609zm.164-.87c.893.464 2.52.517 3.731.48.066.267.066.593.068.913-1.55.08-3.386-.304-3.794-1.395h-.005zm6.675-.586c-.473.9-1.145 1.897-2.539 1.928-.023-.284-.045-.735 0-.904 1.064-.103 1.727-.646 2.543-1.017zm-.649-.667c-1.02.66-2.154 1.375-3.824 1.21-.351-.31-.485-1-.14-1.458.181.313.06.885.57.97.944.165 2.038-.579 2.73-.84.42-.713-.046-.976-.42-1.433-.782-.93-1.83-2.1-1.802-3.51.314-.224.346.346.391.45.404.96 1.424 2.175 2.174 3 .18.21.48.39.51.524.092.39-.254.854-.209 1.11zm-13.439-.675c-.314-.184-.393-.99-.768-1.01-.535-.03-.438 1.05-.436 1.68-.37-.33-.435-1.365-.164-1.89-.308-.15-.445.164-.618.284.22-1.59 2.34-.734 1.99.96zM4.713 5.995c-.685.756-.54 2.174-.459 3.188 1.244-.785 2.898.06 2.883 1.394.595-.016.223-.744.115-1.215-.353-1.528.592-3.187.041-4.59-1.064.084-1.939.52-2.578 1.215zm9.12 1.113c.307.562.404 1.148.84 1.57.195.19.574.424.387.95-.045.121-.365.391-.551.45-.674.195-2.254.03-1.721-.81.563.015 1.314.36 1.732-.045-.314-.524-.885-1.53-.674-2.13zm6.198-.013h.068c.33.668.6 1.375 1.004 1.965-.27.628-2.053 1.19-2.023.057.39-.17 1.05-.035 1.395-.25-.193-.556-.48-1.006-.434-1.771zm-6.927-1.617c-1.422-.33-2.131.592-2.56 1.553-.384-.094-.231-.615-.135-.883.255-.701 1.28-1.633 2.119-1.506.359.057.848.386.576.834zM9.642 1.593c-1.56.44-3.56 1.574-4.2 2.974.495-.07.84-.321 1.33-.351.186-.016.428.074.641.015.424-.104.78-1.065 1.102-1.41.31-.345.685-.496.94-.81.167-.09.409-.074.42-.33-.073-.075-.15-.135-.232-.105v.017z"/></symbol><symbol id="lg-kubernetes" viewBox="0 0 24 24"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></symbol><symbol id="lg-linux" viewBox="0 0 24 24"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></symbol><symbol id="lg-nginx" viewBox="0 0 24 24"><path d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm6 16.59c0 .705-.646 1.29-1.529 1.29-.631 0-1.351-.255-1.801-.81l-6-7.141v6.66c0 .721-.57 1.29-1.274 1.29H7.32c-.721 0-1.29-.6-1.29-1.29V7.41c0-.705.63-1.29 1.5-1.29.646 0 1.38.255 1.83.81l5.97 7.141V7.41c0-.721.6-1.29 1.29-1.29h.075c.72 0 1.29.6 1.29 1.29v9.18H18z"/></symbol><symbol id="lg-shopify" viewBox="0 0 24 24"><path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/></symbol><symbol id="lg-sonarqube" viewBox="0 0 24 24"><path d="M15.685.386l-.465.766c3.477 2.112 6.305 5.27 7.966 8.89L24 9.67C22.266 5.887 19.313 2.59 15.685.386zM8.462.91l-.305 1.075c6.89 1.976 12.384 7.64 13.997 14.421l1.085-.258C21.535 8.977 15.735 2.997 8.462.909zM0 2.667v1.342c10.963 0 19.883 8.795 19.883 19.605h1.342c0-11.55-9.522-20.947-21.225-20.947z"/></symbol><symbol id="lg-terraform" viewBox="0 0 24 24"><path d="M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"/></symbol><symbol id="lg-trivy" viewBox="0 0 24 24"><path d="M4.375 7.311 1.962 5.918a.1.1 0 0 1 0-.174L11.828.047a.343.343 0 0 1 .344 0l9.864 5.696a.1.1 0 0 1 0 .175L19.624 7.31a.962.962 0 0 1-.052-.074c-.914-1.478-2.124-2.592-3.596-3.31-4.088-1.994-9.164-.505-11.6 3.385ZM12.262 23.899v-3.14c5.693-2.087 9.01-7.766 7.588-12.985l2.436-1.42a.1.1 0 0 1 .151.088v11.645a.1.1 0 0 1-.05.087l-9.973 5.812a.1.1 0 0 1-.152-.087Zm-.559-3.141v3.14a.1.1 0 0 1-.151.086l-9.933-5.81a.114.114 0 0 1-.056-.099V6.436a.1.1 0 0 1 .15-.087l2.44 1.41c-1.455 5.307 1.846 10.993 7.55 13ZM7.013 8.834 4.807 7.561c2.306-3.665 7.094-5.066 10.95-3.186 1.385.676 2.526 1.727 3.39 3.124l.04.062-2.195 1.268a5.57 5.57 0 0 0-2.429-2.307c-2.603-1.27-5.901-.253-7.552 2.311Zm9.337 5.2c.813-1.371 1.088-2.99.798-4.685l2.255-1.314c1.245 4.86-1.864 10.169-7.14 12.192v-3.072c1.86-.67 3.272-1.747 4.087-3.12ZM4.6 8.018l2.27 1.31c-.225 1.571.112 3.204.951 4.606.919 1.536 2.225 2.629 3.881 3.25v3.045C6.327 18.25 3.297 13.042 4.601 8.017Zm5.303 2.486-2.459-1.42c1.52-2.34 4.53-3.268 6.9-2.112a5.075 5.075 0 0 1 2.216 2.108l-2.471 1.427a2.311 2.311 0 0 0-2.03-1.195c-.825 0-1.645.43-2.156 1.192Zm4.338.522 2.443-1.408c.22 1.51-.043 2.945-.765 4.162-.735 1.238-1.998 2.224-3.658 2.856v-2.631c1.25-.691 1.968-1.771 1.98-2.979ZM8.25 13.676A6.576 6.576 0 0 1 7.34 9.6l2.446 1.412c-.016 1.271.73 2.437 1.917 2.997v2.624a6.977 6.977 0 0 1-3.453-2.956Zm3.853-.148-.137.073-.157-.075c-1.023-.504-1.524-1.606-1.557-2.417a1.99 1.99 0 0 1 .004-.23 2.153 2.153 0 0 1 1.163-.957c.508-.178 1.034-.153 1.444.071.6.327.84.797.86.86.008.156.004.253.004.256-.038.981-.63 1.863-1.624 2.419Z"/></symbol><symbol id="lg-ubuntu" viewBox="0 0 24 24"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></symbol><symbol id="lg-zoho" viewBox="0 0 24 24"><path d="M8.66 6.897a1.299 1.299 0 0 0-1.205.765l-.642 1.44-.062-.385A1.291 1.291 0 0 0 5.27 7.648l-4.185.678A1.291 1.291 0 0 0 .016 9.807l.678 4.18a1.293 1.293 0 0 0 1.27 1.087c.074 0 .143-.01.216-.017l4.18-.678c.436-.07.784-.351.96-.723l2.933 1.307a1.304 1.304 0 0 0 .988.026c.321-.12.575-.365.716-.678l.28-.629.038.276a1.297 1.297 0 0 0 1.455 1.103l3.712-.501a1.29 1.29 0 0 0 1.03.514h4.236c.713 0 1.29-.58 1.291-1.291V9.545c0-.712-.58-1.291-1.291-1.291h-4.236c-.079 0-.155.008-.23.022a1.309 1.309 0 0 0-.275-.288c-.275-.21-.614-.3-.958-.253l-4.197.571c-.155.021-.3.07-.432.14L9.159 7.01a1.27 1.27 0 0 0-.499-.113zm-.025.705c.077 0 .159.013.24.052l2.971 1.324c-.128.238-.18.508-.142.782l.357 2.596h.002l-.745 1.672a.59.59 0 0 1-.777.296l-3.107-1.385-.004-.041-.41-2.526L8.1 7.95a.589.589 0 0 1 .536-.348zm-3.159.733c.125 0 .245.039.343.112.13.09.21.227.237.382l.234 1.446-.56 1.259a1.27 1.27 0 0 0-.026.987c.12.322.364.575.678.717l.295.131a.585.585 0 0 1-.428.314l-4.185.678a.59.59 0 0 1-.674-.485l-.678-4.18a.588.588 0 0 1 .485-.674l4.185-.678c.03-.004.064-.01.094-.01zm11.705.09a.59.59 0 0 1 .415.173 1.287 1.287 0 0 0-.416.947v4.237c0 .033.003.065.005.097l-3.55.482a.586.586 0 0 1-.66-.502l-.191-1.403.899-2.017a1.29 1.29 0 0 0-.333-1.5l3.754-.51c.026-.004.051-.004.077-.004zm1.3.532h4.227c.326 0 .588.266.588.588v4.237a.589.589 0 0 1-.588.588h-4.237a.564.564 0 0 1-.12-.013c.47-.246.758-.765.684-1.318zm-5.988.309.254.113c.296.133.43.48.296.777l-.432.97-.207-1.465a.58.58 0 0 1 .09-.395zm5.39.538.453 3.325a.583.583 0 0 1-.453.65zM6.496 11.545l.17 1.052a.588.588 0 0 1-.293-.776zm3.985 4.344a.588.588 0 0 0-.612.603c0 .358.244.61.601.61a.582.582 0 0 0 .607-.608c0-.35-.242-.605-.596-.605zm5.545 0a.588.588 0 0 0-.612.603c0 .358.245.61.602.61a.582.582 0 0 0 .606-.608c0-.35-.24-.605-.596-.605zm-8.537.018a.047.047 0 0 0-.048.047v.085c0 .026.021.047.048.047h.52l-.623.9a.052.052 0 0 0-.009.027v.027c0 .026.021.047.048.047h.815a.047.047 0 0 0 .047-.047v-.085a.047.047 0 0 0-.047-.047h-.55l.606-.9a.05.05 0 0 0 .008-.026v-.028a.047.047 0 0 0-.047-.047zm5.303 0a.047.047 0 0 0-.047.047v1.086c0 .026.02.047.047.047h.135a.047.047 0 0 0 .047-.047v-.454h.545v.454c0 .026.02.047.047.047h.134a.047.047 0 0 0 .047-.047v-1.086a.047.047 0 0 0-.047-.047h-.134a.047.047 0 0 0-.047.047v.453h-.545v-.453a.047.047 0 0 0-.047-.047zm-2.324.164c.25 0 .372.194.372.425 0 .219-.109.425-.358.426-.242 0-.375-.197-.375-.419 0-.235.108-.432.36-.432zm5.545 0c.25 0 .372.194.372.425 0 .219-.108.425-.358.426-.242 0-.374-.197-.374-.419 0-.235.108-.432.36-.432z"/></symbol></defs></svg>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></symbol>
-    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></symbol>
-    <symbol id="i-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM17 14h3v4a1 1 0 0 1-1 1h-2zM12 21h4"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></symbol>
-    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></symbol>
-    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7" cy="8" r="1.2"/></symbol>
-    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></symbol>
-    <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
-    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></symbol>
-  </defs>
-</svg>
-
+<div id="cursor-glow" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#home">Naresh Babu <b>M</b></a>
-    <nav class="nav" id="nav" aria-label="Sections">
-      <a href="#home" data-nav="home" aria-current="true">Home</a>
-      <a href="#web" data-nav="web">Web Development</a>
-      <a href="#cloud" data-nav="cloud">Cloud &amp; DevOps</a>
-      <a href="#ecommerce" data-nav="ecommerce">E-commerce</a>
-      <a href="#support" data-nav="support">Support</a>
-      <a href="#story" data-nav="story">My story</a>
-      <a href="#contact" data-nav="contact">Contact</a>
+    <a class="brand" href="#home">Naresh Babu <span>M</span></a>
+    <nav class="nav" aria-label="Portfolio sections">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">How I Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="clock" aria-live="off"><span>Local time</span> <b id="clock-time">--:--</b> <i></i> <span id="clock-date">Chennai</span></div>
-    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<button class="cord" id="cord" aria-label="Switch to light theme" aria-pressed="false">
-  <span class="line"></span><span class="bead"></span><span class="tip">Pull for light</span>
-</button>
-
-<main id="main">
-
-  <!-- ===== HOME ===== -->
-  <section class="hero" id="home">
+<!-- HOME -->
+<section class="view" id="home">
+  <div class="hero">
     <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <p class="eyebrow" data-reveal>Independent freelancer, Chennai</p>
-          <h1 data-reveal style="--d:1">Hi, I'm Naresh.<span class="dim">I am a</span></h1>
-          <div class="pad" id="pad" data-reveal style="--d:2" role="img" aria-label="Multi-Cloud Engineer, DevOps Engineer, Zoho and Shopify Admin, Freelance Developer">
-            <span class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <div class="sheet">
-              <div class="leaf sizer" aria-hidden="true">Zoho &amp; Shopify Admin</div>
-              <div class="leaf cur">Multi-Cloud Engineer</div>
-              <div class="leaf next" aria-hidden="true">DevOps Engineer</div>
-            </div>
-          </div>
-          <p class="hero-sub" data-reveal style="--d:3">I build and manage online stores, host websites on AWS, and keep the pipelines behind them running. Based in Chennai, working remotely.</p>
-          <div class="hero-actions" data-reveal style="--d:4">
-            <a class="btn primary" href="#contact">Start a project <span class="arr"><svg><use href="#i-arrow"/></svg></span></a>
-            <a class="btn ghost" href="#doors">See my work</a>
-          </div>
-        </div>
-        <div class="portrait-col" data-reveal style="--d:2">
-          <div class="flip" id="flip">
-            <div class="flip-inner">
-              <div class="face front">
-                <div class="portrait" id="portrait">
-                  <div class="portrait-fallback" aria-hidden="true">
-                    <div class="who"><b>Naresh Babu M</b><span>Chennai, India</span></div>
-                    <div class="arch"><span>N</span></div>
-                  </div>
-                  <img src="assets/naresh.jpg" alt="Naresh Babu M" id="photo" decoding="async">
-                </div>
-                <button class="chip" data-flip aria-label="Show my skills card"><svg><use href="#i-card"/></svg> My skills card</button>
-              </div>
-              <div class="face back">
-                <div class="skills" id="skills">
-                  <div class="skills-head"><h3>Tools in my hands</h3><p>23 and counting</p></div>
-                  <ul class="skills-grid" id="skills-grid">
-                    <li><svg><use href="#lg-amazonaws"/></svg><span>AWS</span></li>
-                    <li><svg><use href="#lg-docker"/></svg><span>Docker</span></li>
-                    <li><svg><use href="#lg-kubernetes"/></svg><span>Kubernetes</span></li>
-                    <li><svg><use href="#lg-jenkins"/></svg><span>Jenkins</span></li>
-                    <li><svg><use href="#lg-terraform"/></svg><span>Terraform</span></li>
-                    <li><svg><use href="#lg-ansible"/></svg><span>Ansible</span></li>
-                    <li><svg><use href="#lg-githubactions"/></svg><span>Actions</span></li>
-                    <li><svg><use href="#lg-linux"/></svg><span>Linux</span></li>
-                    <li><svg><use href="#lg-nginx"/></svg><span>Nginx</span></li>
-                    <li><svg><use href="#lg-amazoncloudwatch"/></svg><span>CloudWatch</span></li>
-                    <li><svg><use href="#lg-sonarqube"/></svg><span>SonarQube</span></li>
-                    <li><svg><use href="#lg-trivy"/></svg><span>Trivy</span></li>
-                    <li><svg><use href="#lg-zoho"/></svg><span>Zoho</span></li>
-                    <li><svg><use href="#lg-shopify"/></svg><span>Shopify</span></li>
-                    <li><svg><use href="#lg-git"/></svg><span>Git</span></li>
-                    <li><svg><use href="#lg-gnubash"/></svg><span>Bash</span></li>
-                  </ul>
-                  <canvas id="skills-canvas" aria-hidden="true"></canvas>
-                  <p class="hint">Push the spheres around</p>
-                </div>
-                <button class="chip" data-flip aria-label="Back to the photo">Back</button>
-              </div>
-            </div>
-          </div>
+      <div class="hero-text">
+        <div class="eyebrow">Hello! I'm</div>
+        <h1 class="name">Naresh Babu M</h1>
+        <p class="role"><strong>A Freelance Multi-Cloud (AWS &amp; Azure) and DevOps Engineer, experienced in managing e-commerce with Zoho tools and Shopify.</strong></p>
+        <p class="tagline">I build and manage <span class="typed-line"><span id="typed">online stores</span><span class="caret" aria-hidden="true"></span></span></p>
+        <div class="actions">
+          <a class="btn primary" href="#services">View services</a>
+          <a class="btn ghost" href="#contact">Contact me</a>
         </div>
       </div>
-      <div class="hero-foot" data-reveal style="--d:5">
-        <span class="status">Available for work</span>
-        <span>Remote-first, based in Chennai</span>
-        <a href="#doors">See the doors <svg width="14" height="14"><use href="#i-down"/></svg></a>
+      <div class="stage">
+        <canvas id="globe3d" aria-hidden="true"></canvas>
+        <div class="stage-title"><small>A Freelance</small><b>Cloud &amp; DevOps</b><b>Engineer</b></div>
+      </div>
+      <a class="cue" href="#services"><span>Scroll down</span></a>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Tools I work with">
+    <div class="track">
+      <span>Zoho Commerce</span><span>Zoho Inventory</span><span>Shopify</span><span>Zoho Flow</span><span>Zoho Books</span><span>Zoho Creator</span><span>AWS</span><span>Terraform</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>GitHub Actions</span><span>Ansible</span><span>Linux</span><span>Nginx</span><span>CloudWatch</span><span>SonarQube</span><span>Trivy</span>
+      <span aria-hidden="true">Zoho Commerce</span><span aria-hidden="true">Zoho Inventory</span><span aria-hidden="true">Shopify</span><span aria-hidden="true">Zoho Flow</span><span aria-hidden="true">Zoho Books</span><span aria-hidden="true">Zoho Creator</span><span aria-hidden="true">AWS</span><span aria-hidden="true">Terraform</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Kubernetes</span><span aria-hidden="true">Jenkins</span><span aria-hidden="true">GitHub Actions</span><span aria-hidden="true">Ansible</span><span aria-hidden="true">Linux</span><span aria-hidden="true">Nginx</span><span aria-hidden="true">CloudWatch</span><span aria-hidden="true">SonarQube</span><span aria-hidden="true">Trivy</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec-head whatido">
+      <div class="eyebrow">Overview</div>
+      <h2>What I do</h2>
+    </div>
+    <canvas class="room" id="room3d" role="img" aria-label="3D scene of Naresh working at a desk in a room, drinking coffee and returning to work, seen from a slowly moving camera"></canvas>
+    <div class="sides stagger">
+      <div class="panel">
+        <div class="eyebrow">E-commerce operations</div>
+        <h3>One point of support for an entire online store</h3>
+        <p>I manage the e-commerce site of a retail business with <strong>two branches</strong> and a catalogue of <strong>more than 6,000 items</strong>. I serve as the <strong>single point of support</strong> for all of its commerce tools, with hands-on experience across the Zoho suite for e-commerce.</p>
+        <div class="tiles">
+          <span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-zoho"/></svg></i>Zoho Commerce</span>
+          <span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-zoho"/></svg></i>Zoho Inventory</span>
+          <span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-zoho"/></svg></i>Zoho Books</span>
+          <span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-zoho"/></svg></i>Zoho Creator</span>
+          <span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-shopify"/></svg></i>Shopify</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Websites and cloud</div>
+        <h3>Websites built, deployed and hosted on AWS</h3>
+        <p>I create <strong>static and dynamic websites</strong> and host them in the cloud on <strong>AWS</strong>, with the infrastructure planned to keep <strong>cloud billing within your budget</strong>.</p>
+        <div class="tiles">
+          <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-amazonaws"/></svg></i>AWS</span>
+          <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-docker"/></svg></i>Docker</span>
+          <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-kubernetes"/></svg></i>Kubernetes</span>
+          <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-jenkins"/></svg></i>Jenkins</span>
+          <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-terraform"/></svg></i>Terraform</span>
+          <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-ansible"/></svg></i>Ansible</span>
+          <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-githubactions"/></svg></i>GitHub Actions</span>
+          <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-linux"/></svg></i>Linux</span>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- ===== DOORS ===== -->
-  <section id="doors">
-    <div class="wrap">
+    <div class="stack3d">
       <div class="sec-head">
-        <h2 data-reveal>Pick a door, see the work.</h2>
+        <div class="eyebrow">Tools</div>
+        <h2>My tech stack</h2>
       </div>
-      <div class="doors-stage" id="doors-stage" data-reveal style="--d:2">
+      <canvas class="balls" id="balls3d" role="img" aria-label="Floating 3D spheres showing the logos of the tools I use: Zoho, Shopify, AWS, Docker, Kubernetes, Jenkins, Terraform, Ansible, GitHub Actions, Git, Linux, Nginx, SonarQube, Trivy, Maven and Bash"></canvas>
+      <p class="hint">Move the pointer over the spheres to push them around.</p>
+    </div>
 
-        <div class="door-slot" data-page="web" data-side="right" style="--door: var(--door-blue)">
-          <button class="door" aria-describedby="info-web" aria-label="Web Development: open this door">
-            <span class="door-frame">
-              <span class="door-room"><span class="door-light"></span></span>
-              <span class="door-panel"><span class="door-inset"></span><span class="door-plaque">Web<br>Development</span><span class="door-handle"></span></span>
-            </span>
-            <span class="door-shadow"></span>
-            <span class="door-cta">Click to enter</span>
-          </button>
-          <span class="door-label">Web Development</span>
-        </div>
-
-        <div class="door-slot" data-page="cloud" data-side="right" style="--door: var(--door-char)">
-          <button class="door" aria-describedby="info-cloud" aria-label="Cloud and DevOps: open this door">
-            <span class="door-frame">
-              <span class="door-room"><span class="door-light"></span></span>
-              <span class="door-panel"><span class="door-inset"></span><span class="door-plaque">Cloud &amp;<br>DevOps</span><span class="door-handle"></span></span>
-            </span>
-            <span class="door-shadow"></span>
-            <span class="door-cta">Click to enter</span>
-          </button>
-          <span class="door-label">Cloud &amp; DevOps</span>
-        </div>
-
-        <div class="door-slot" data-page="ecommerce" data-side="left" style="--door: var(--door-sage)">
-          <button class="door" aria-describedby="info-ecommerce" aria-label="E-commerce tools: open this door">
-            <span class="door-frame">
-              <span class="door-room"><span class="door-light"></span></span>
-              <span class="door-panel"><span class="door-inset"></span><span class="door-plaque">E-commerce<br>Tools</span><span class="door-handle"></span></span>
-            </span>
-            <span class="door-shadow"></span>
-            <span class="door-cta">Click to enter</span>
-          </button>
-          <span class="door-label">E-commerce Tools</span>
-        </div>
-
-        <div class="door-slot" data-page="support" data-side="left" style="--door: var(--door-orange)">
-          <button class="door" aria-describedby="info-support" aria-label="E-commerce support: open this door">
-            <span class="door-frame">
-              <span class="door-room"><span class="door-light"></span></span>
-              <span class="door-panel"><span class="door-inset"></span><span class="door-plaque">Store<br>Support</span><span class="door-handle"></span></span>
-            </span>
-            <span class="door-shadow"></span>
-            <span class="door-cta">Click to enter</span>
-          </button>
-          <span class="door-label">E-commerce Support</span>
-        </div>
-
-        <div class="door-info" id="info-web" data-side="right" data-for="web">
-          <h3>Web Development</h3>
-          <p class="eyebrow">From a domain name to a live site</p>
-          <ul>
-            <li>Static websites for businesses and professionals</li>
-            <li>Dynamic websites and web applications</li>
-            <li>Domain and DNS configuration</li>
-            <li>Hosting on AWS with budget-conscious cloud billing</li>
-            <li>Responsive layouts for mobile and desktop</li>
-          </ul>
-        </div>
-        <div class="door-info" id="info-cloud" data-side="right" data-for="cloud">
-          <h3>Cloud &amp; DevOps</h3>
-          <p class="eyebrow">From a repository to production</p>
-          <ul>
-            <li>Application deployment on AWS</li>
-            <li>CI/CD pipelines with Jenkins and GitHub Actions</li>
-            <li>Containerisation with Docker and Kubernetes</li>
-            <li>Infrastructure as code with Terraform and Ansible</li>
-            <li>Monitoring and alerts with CloudWatch and SNS</li>
-          </ul>
-        </div>
-        <div class="door-info" id="info-ecommerce" data-side="left" data-for="ecommerce">
-          <h3>E-commerce Tools</h3>
-          <p class="eyebrow">Zoho and Shopify, kept in order</p>
-          <ul>
-            <li>Administration of Zoho Commerce, Inventory, Books, Creator and Shopify</li>
-            <li>Bulk updates of products, prices and images</li>
-            <li>Stock reconciliation between systems</li>
-            <li>Shipping zones, delivery charges and order automation</li>
-            <li>Storefront theme customisation</li>
-          </ul>
-        </div>
-        <div class="door-info" id="info-support" data-side="left" data-for="support">
-          <h3>E-commerce Support</h3>
-          <p class="eyebrow">One contact for the whole store</p>
-          <ul>
-            <li>A single point of contact for all your store tools</li>
-            <li>Day-to-day issue resolution</li>
-            <li>Catalogue maintenance: new items, images and categories</li>
-            <li>Stock and sales reports</li>
-            <li>10% to confirm, 90% after the work is delivered</li>
-          </ul>
-        </div>
+    <div class="terms stagger">
+      <div class="pay">
+        <div class="eyebrow">Payment terms</div>
+        <div class="big">Pay <b>90%</b> of the quotation after the work is completed.</div>
+        <p>A 10% advance confirms the project. The remaining amount is payable only after the full work is delivered within the agreed number of days.</p>
+      </div>
+      <div class="panel dm">
+        <h3>Message me for</h3>
+        <ul class="checks">
+          <li>Website creation with hosting and a domain</li>
+          <li>Deployment work</li>
+          <li>E-commerce tools management</li>
+          <li>E-commerce support</li>
+        </ul>
+        <div class="actions" style="margin-top:4px"><a class="btn primary" href="#contact">Get in touch</a></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== PROCESS ===== -->
-  <section id="process">
-    <div class="wrap">
-      <div class="process-head">
-        <p class="eyebrow" data-reveal>How I work</p>
-        <h2 data-reveal style="--d:1">Pay after the work is done.</h2>
-        <p class="lede" data-reveal style="--d:2">A clear plan before the work starts, and 90% of the payment only after it is completed.</p>
-      </div>
-      <ol class="steps" data-reveal style="--d:3">
-        <li><span class="k">First call</span><b>Requirements</b><p>I gather your requirements in a call or by message.</p></li>
-        <li><span class="k">Within days</span><b>Plan and quotation</b><p>I explain the plan and share a presentation with the scope, timeline and quotation.</p></li>
-        <li class="pay"><span class="k">To confirm</span><b>10% advance</b><p>A 10% advance on the quotation confirms the project.</p></li>
-        <li><span class="k">Agreed days</span><b>Delivery on schedule</b><p>The full work is completed within the agreed number of days.</p></li>
-        <li class="done"><span class="k">After delivery</span><b>Remaining 90%</b><p>The balance is payable only after the complete work is delivered.</p></li>
-      </ol>
+<!-- SERVICES -->
+<section class="view" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Services</div>
+      <h2>What I can take off your hands</h2>
+      <p>Four services, delivered individually or together.</p>
     </div>
-  </section>
+    <div class="grid2 stagger">
+      <div class="panel">
+        <h3>Websites with hosting and a domain</h3>
+        <ul class="points">
+          <li>Static websites for businesses and professionals</li>
+          <li>Dynamic websites and web applications</li>
+          <li>Domain and DNS configuration</li>
+          <li>Hosting on AWS with budget-conscious cloud billing</li>
+          <li>Responsive layouts for mobile and desktop</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Deployment work</h3>
+        <ul class="points">
+          <li>Application deployment on AWS</li>
+          <li>CI/CD pipelines with Jenkins and GitHub Actions</li>
+          <li>Containerisation with Docker and Kubernetes</li>
+          <li>Infrastructure as code with Terraform and Ansible</li>
+          <li>Monitoring and alerts with CloudWatch and SNS</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>E-commerce tools management</h3>
+        <ul class="points">
+          <li>Administration of Zoho Commerce, Zoho Inventory, Zoho Books, Zoho Creator and Shopify</li>
+          <li>Bulk updates of products, prices and images</li>
+          <li>Stock reconciliation between systems</li>
+          <li>Shipping zones, delivery charges and order automation</li>
+          <li>Storefront theme customisation</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>E-commerce support</h3>
+        <ul class="points">
+          <li>A single point of contact for all your store tools</li>
+          <li>Day-to-day issue resolution</li>
+          <li>Catalogue maintenance: new items, images and categories</li>
+          <li>Stock and sales reports</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note"><strong>Payment terms:</strong> 10% advance to confirm the project, and the remaining 90% only after the work is completed.</p>
+  </div>
+</section>
 
-  <!-- ===== STORY ===== -->
-  <section id="story">
-    <div class="wrap">
-      <div class="story-grid">
-        <div class="story-left">
-          <p class="eyebrow" data-reveal>My story</p>
-          <h2 data-reveal style="--d:1">Let's go back in time.</h2>
-          <div class="year" data-reveal style="--d:2"><b id="year">2026</b></div>
-          <div class="year-meta" data-reveal style="--d:3">
-            <span id="year-range">Sep 2026 to now</span>
-            <span class="count"><svg><use href="#i-card"/></svg><span id="year-count">01 / 03</span></span>
+<!-- CAREER -->
+<section class="view" id="career">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Career</div>
+      <h2>My career and experience</h2>
+    </div>
+    <ol class="timeline stagger">
+      <li>
+        <div class="t-when">Sep 2026 to now</div>
+        <div class="t-what">
+          <h3>Development Support</h3>
+          <span>Chennai Grocers (CG Gourmet LLP)</span>
+          <p>Managing the e-commerce site of a retail business with two branches and more than 6,000 items, and supporting all of its commerce tools.</p>
+        </div>
+      </li>
+      <li>
+        <div class="t-when">Aug 2026</div>
+        <div class="t-what">
+          <h3>DevSecOps CI/CD pipeline</h3>
+          <span>Cloud and DevOps project</span>
+          <p>A Jenkins pipeline with Maven builds, Trivy security scanning, SonarQube code analysis and Docker image publishing.</p>
+        </div>
+      </li>
+      <li>
+        <div class="t-when">Mar 2026</div>
+        <div class="t-what">
+          <h3>Education platform on AWS</h3>
+          <span>Cloud and DevOps project</span>
+          <p>AWS infrastructure with Terraform, server configuration with Ansible, containers with Docker and Kubernetes, and monitoring with CloudWatch.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="view" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Work</div>
+      <h2>Client work and projects</h2>
+      <p>E-commerce operations for Chennai Grocers, followed by my cloud and DevOps projects. Each item is presented as a flow.</p>
+    </div>
+
+    <div class="group-block">
+      <div class="client">
+        <div class="client-top">
+          <a class="client-logo" href="https://www.chennaigrocers.com/" target="_blank" rel="noopener"><img src="proof/chennai-grocers-logo.png" alt="Chennai Grocers logo" width="480" height="165"></a>
+          <div class="client-info">
+            <span class="ongoing"><b></b>Ongoing project</span>
+            <h3>Chennai Grocers</h3>
+            <a class="job-link" href="https://www.chennaigrocers.com/" target="_blank" rel="noopener">www.chennaigrocers.com</a>
+            <p>Development Support for the online store, since September 2026. A retail business with two branches and more than 6,000 items. I manage its e-commerce site and support all of its commerce tools.</p>
           </div>
         </div>
-        <ol class="tl" id="tl">
-          <li class="tl-item is-current" data-range="Sep 2026 to now" data-reveal>
-            <span class="date">Sep 2026 to now</span>
-            <h3>Development Support</h3>
-            <p class="org">Chennai Grocers (CG Gourmet LLP), Chennai</p>
-            <p>Managing the e-commerce site of a retail business with two branches and more than 6,000 items, and supporting all of its commerce tools.</p>
-            <ul>
-              <li>Order-to-delivery automation with Zoho Flow and the delivery partner.</li>
-              <li>Price updates and stock reconciliation between Zoho and Shopify.</li>
-              <li>Product image management for the catalogue.</li>
+        <p class="note policy"><strong>Payment policy:</strong> 10% before the work begins and 90% after the work is completed.</p>
+        <div class="proof">
+          <div class="proof-head">
+            <div class="eyebrow">Proof of work</div>
+            <p>Payslips and TDS worksheet issued by Chennai Grocers (CG Gourmet LLP). The bank account number and PAN are hidden for privacy. Select a document to enlarge it.</p>
+          </div>
+          <div class="proof-grid">
+            <button class="doc" type="button" id="doc-payslip-oct" data-full="proof/payslip-october-2026.jpg" data-title="Payslip, October 2026"><img src="proof/payslip-october-2026.jpg" alt="Payslip for October 2026 issued to Naresh Babu M" loading="lazy" width="1012" height="1432"><span>Payslip, October 2026</span></button>
+            <button class="doc" type="button" id="doc-payslip-sep" data-full="proof/payslip-september-2026.jpg" data-title="Payslip, September 2026"><img src="proof/payslip-september-2026.jpg" alt="Payslip for September 2026 issued to Naresh Babu M" loading="lazy" width="1012" height="1432"><span>Payslip, September 2026</span></button>
+            <button class="doc" type="button" id="doc-tds-oct" data-full="proof/tds-worksheet-october-2026.jpg" data-title="TDS worksheet, October 2026"><img src="proof/tds-worksheet-october-2026.jpg" alt="TDS worksheet for October 2026 issued to Naresh Babu M" loading="lazy" width="1012" height="1432"><span>TDS worksheet, October 2026</span></button>
+          </div>
+        </div>
+      </div>
+      <h3 class="group work-list">Work delivered for Chennai Grocers</h3>
+      <div class="stagger">
+        <article class="job">
+          <div class="job-meta"><span class="tag">E-commerce</span><span>Zoho Commerce, Zoho Flow</span></div>
+          <div class="job-body">
+            <h3>Order-to-delivery automation</h3>
+            <ol class="flow"><li>Store order</li><li>Zoho Flow</li><li>Delivery partner booking</li><li>Rider assigned</li><li>Status updated in Zoho</li></ol>
+            <ul class="points">
+              <li>Integrated store orders with the delivery partner through Zoho Flow, so that each new order books a delivery automatically.</li>
+              <li>In live testing, a rider was assigned within about one minute of the order.</li>
+              <li>The delivery status is written back to the order in Zoho.</li>
             </ul>
-          </li>
-          <li class="tl-item" data-range="Aug 2026" data-reveal>
-            <span class="date">Aug 2026</span>
-            <h3>DevSecOps CI/CD pipeline</h3>
-            <p class="org">Cloud and DevOps project</p>
-            <p>A Jenkins pipeline with Maven builds, Trivy security scanning, SonarQube code analysis and Docker image publishing.</p>
-            <ul>
-              <li>Maven builds and tests the Java application inside the Jenkins pipeline.</li>
-              <li>Vulnerability scanning and code analysis before release.</li>
+          </div>
+        </article>
+        <article class="job">
+          <div class="job-meta"><span class="tag">E-commerce</span><span>Zoho, Shopify</span></div>
+          <div class="job-body">
+            <h3>Bulk price update and stock reconciliation</h3>
+            <ol class="flow"><li>Zoho price list</li><li>CSV file</li><li>Shopify import</li><li>Verification</li></ol>
+            <ul class="points">
+              <li>Updated 1,075 Shopify product prices from Zoho in a single CSV import.</li>
+              <li>Compared live stock between Zoho and Shopify and reported 1,185 mismatches for correction.</li>
+              <li>Prepared stock and sales reports in Excel.</li>
             </ul>
-          </li>
-          <li class="tl-item" data-range="Mar 2026" data-reveal>
-            <span class="date">Mar 2026</span>
+          </div>
+        </article>
+        <article class="job">
+          <div class="job-meta"><span class="tag">E-commerce</span><span>Product catalogue</span></div>
+          <div class="job-body">
+            <h3>Product image management</h3>
+            <ol class="flow"><li>Source the image</li><li>Verify against the pack</li><li>Edit to store standards</li><li>Name by SKU</li><li>Bulk upload</li></ol>
+            <ul class="points">
+              <li>Sourced product images from brand websites and verified each one against the actual pack.</li>
+              <li>Prepared 665 images for bulk upload, organised by SKU.</li>
+              <li>Audited 679 images already in the store and flagged 94 incorrect images for replacement.</li>
+              <li>Produced 36 category images for the store menu.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="job-meta"><span class="tag">E-commerce</span><span>Storefront</span></div>
+          <div class="job-body">
+            <h3>Storefront theme and platform evaluation</h3>
+            <ul class="points">
+              <li>Developed a Zoho Commerce theme with endless scroll, sorting and a brand filter.</li>
+              <li>Set up a trial store on an alternative platform with 115 products across 51 categories, loaded by CSV.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group-block second">
+      <h3 class="group">Cloud and DevOps projects</h3>
+      <div class="stagger">
+        <article class="job">
+          <div class="job-meta"><span class="tag">DevSecOps</span><span>Jenkins, Docker</span></div>
+          <div class="job-body">
+            <h3>CI/CD pipeline with security checks for a gaming application</h3>
+            <ol class="flow"><li>GitHub</li><li>Jenkins</li><li>Maven build and tests</li><li>Trivy scan</li><li>SonarQube</li><li>Docker image</li><li>Docker Hub</li></ol>
+            <ul class="points">
+              <li>Jenkins retrieves the code from GitHub and runs the complete pipeline.</li>
+              <li>Maven builds the Java application and runs its automated tests.</li>
+              <li>Trivy scans for known vulnerabilities, and SonarQube analyses code quality before release.</li>
+              <li>The application is packaged as a Docker image and published.</li>
+            </ul>
+            <a class="job-link" href="https://github.com/naresh-06-pvt/Vivek-s-Gaming-Application" target="_blank" rel="noopener">github.com/naresh-06-pvt/Vivek-s-Gaming-Application</a>
+          </div>
+        </article>
+        <article class="job">
+          <div class="job-meta"><span class="tag">AWS</span><span>Terraform, Kubernetes</span></div>
+          <div class="job-body">
             <h3>Education platform on AWS</h3>
-            <p class="org">Cloud and DevOps project</p>
-            <p>AWS infrastructure with Terraform, server configuration with Ansible, containers with Docker and Kubernetes, and monitoring with CloudWatch.</p>
-            <ul>
-              <li>VPC, public and private subnets, load balancer and EC2 provisioned as code.</li>
-              <li>5 CloudWatch alarms with email alerts and 6 Bash health-check scripts.</li>
+            <ol class="flow"><li>Terraform</li><li>Ansible</li><li>Docker</li><li>Kubernetes</li><li>GitHub Actions and Jenkins</li><li>Auto Scaling, S3, CloudFront</li><li>CloudWatch and SNS</li></ol>
+            <ul class="points">
+              <li>Provisioned the AWS network and servers with Terraform: VPC, public and private subnets, load balancer and EC2.</li>
+              <li>Automated server configuration with Ansible, with Nginx as the reverse proxy.</li>
+              <li>Containerised the frontend and backend with Docker, with Kubernetes manifests for deployment and scaling.</li>
+              <li>Configured 5 CloudWatch alarms with email alerts and wrote 6 Bash health-check scripts.</li>
             </ul>
-          </li>
-        </ol>
+            <a class="job-link" href="https://github.com/naresh-06-pvt/Unpaid-Education" target="_blank" rel="noopener">github.com/naresh-06-pvt/Unpaid-Education</a>
+          </div>
+        </article>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT ===== -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact-head">
-        <p class="eyebrow live" data-reveal>Available for new work</p>
-        <h2 data-reveal style="--d:1">Got a project? <span>Let's build it together.</span></h2>
-        <p class="lede" data-reveal style="--d:2">Send a short message describing your requirement, and I will reply with a plan and a quotation. 10% to confirm the project, the remaining 90% only after the work is delivered.</p>
-        <div class="hero-actions" data-reveal style="--d:3">
-          <a class="btn primary" href="mailto:nareshtech.it01@gmail.com?subject=Project%20enquiry">Start a project <span class="arr"><svg><use href="#i-arrow"/></svg></span></a>
-          <a class="btn ghost" href="#doors">See my work</a>
-        </div>
-      </div>
-      <ul class="contact-rows" data-reveal style="--d:4">
-        <li><span class="k">Email</span><span class="v"><a href="mailto:nareshtech.it01@gmail.com">nareshtech.it01@gmail.com</a><button class="copy" data-copy="nareshtech.it01@gmail.com">Copy</button></span></li>
-        <li><span class="k">Mobile</span><span class="v"><a href="tel:+916382864356">+91 63828 64356</a><button class="copy" data-copy="+916382864356">Copy</button></span></li>
-        <li><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/naresh-babu-m-16b270400" target="_blank" rel="noopener">naresh-babu-m-16b270400</a></span></li>
-        <li><span class="k">GitHub</span><span class="v"><a href="https://github.com/naresh-06-pvt" target="_blank" rel="noopener">github.com/naresh-06-pvt</a></span></li>
-      </ul>
-
-      <footer>
-        <div class="foot-grid">
-          <div>
-            <h3>Work</h3>
-            <ul class="two">
-              <li><a href="#web">Web Development</a></li>
-              <li><a href="#ecommerce">E-commerce Tools</a></li>
-              <li><a href="#cloud">Cloud &amp; DevOps</a></li>
-              <li><a href="#support">E-commerce Support</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Navigate</h3>
-            <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#process">How I work</a></li>
-              <li><a href="#story">My story</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Status</h3>
-            <ul>
-              <li class="live">Available for work</li>
-              <li>Remote-first, Chennai</li>
-              <li>Local time <span id="clock-foot">--:--</span></li>
-            </ul>
-          </div>
-          <div><a class="totop" href="#home">Back to top <svg><use href="#i-up"/></svg></a></div>
-        </div>
-        <div class="foot-bottom">
-          <span>&copy; 2026 Naresh Babu M. Cloud, DevOps and e-commerce operations, Chennai, India.</span>
-          <span>Built in Chennai, India.</span>
-        </div>
-      </footer>
-    </div>
-  </section>
-</main>
-
-<div class="curtain" id="curtain" aria-hidden="true"></div>
-<button class="back-doors" id="back-doors"><svg><use href="#i-left"/></svg> Back to the doors</button>
-
-<!-- ===== PAGE: WEB ===== -->
-<section class="page" id="web" aria-labelledby="web-title" style="--door: var(--door-blue)">
-  <div class="wrap">
-    <div class="page-head">
-      <div>
-        <p class="eyebrow">Web Development</p>
-        <h1 id="web-title" tabindex="-1">Websites with hosting and a domain</h1>
-        <p class="lede">Static and dynamic websites, built and hosted on AWS with the infrastructure planned to keep cloud billing within your budget. Domain and DNS included.</p>
-      </div>
-      <ul class="checks" aria-label="What is included">
-        <li>Static websites for businesses and professionals</li>
-        <li>Dynamic websites and web applications</li>
-        <li>Domain and DNS configuration</li>
-        <li>Hosting on AWS with budget-conscious cloud billing</li>
-        <li>Responsive layouts for mobile and desktop</li>
-      </ul>
-    </div>
-    <div class="stack">
-      <article class="proj" style="--i:0">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-layout"/></svg></span><span class="tags">Web app · AWS</span></div>
-          <h2>Education platform on AWS</h2>
-          <p class="sub">Cloud and DevOps project, March 2026</p>
-          <ul class="body">
-            <li>Containerised the frontend and backend with Docker, with Kubernetes manifests for deployment and scaling.</li>
-            <li>Nginx as the reverse proxy, configured with Ansible.</li>
-            <li>Auto Scaling, S3 and CloudFront on the AWS side.</li>
-          </ul>
-          <a class="link" href="https://github.com/naresh-06-pvt/Unpaid-Education" target="_blank" rel="noopener">github.com/naresh-06-pvt/Unpaid-Education <svg><use href="#i-ext"/></svg></a>
-        </div>
-        <div class="visual">
-          <div class="flow" data-flow>
-            <div class="flow-head"><span>Delivery path</span><span>5 steps</span></div>
-            <ol>
-              <li style="--n:0"><i>1</i><span>Docker images for frontend and backend</span></li>
-              <li style="--n:1"><i>2</i><span>Kubernetes manifests</span></li>
-              <li style="--n:2"><i>3</i><span>Nginx reverse proxy</span></li>
-              <li style="--n:3"><i>4</i><span>Auto Scaling, S3, CloudFront</span></li>
-              <li style="--n:4"><i>5</i><span>Live on AWS</span></li>
-            </ol>
-          </div>
-        </div>
-      </article>
-      <article class="proj alt" style="--i:1">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-store"/></svg></span><span class="tags">Storefront · Zoho Commerce</span></div>
-          <h2>Storefront theme and platform evaluation</h2>
-          <p class="sub">Chennai Grocers, 2026</p>
-          <ul class="body">
-            <li>Developed a Zoho Commerce theme with endless scroll, sorting and a brand filter.</li>
-            <li>Set up a trial store on an alternative platform with 115 products across 51 categories, loaded by CSV.</li>
-          </ul>
-          <a class="link" href="https://www.chennaigrocers.com/" target="_blank" rel="noopener">www.chennaigrocers.com <svg><use href="#i-ext"/></svg></a>
-        </div>
-        <div class="visual">
-          <div class="flow" data-flow>
-            <div class="flow-head"><span>Theme work</span><span>4 steps</span></div>
-            <ol>
-              <li style="--n:0"><i>1</i><span>Endless scroll on category pages</span></li>
-              <li style="--n:1"><i>2</i><span>Sorting and a brand filter</span></li>
-              <li style="--n:2"><i>3</i><span>Trial store: 115 products, 51 categories</span></li>
-              <li style="--n:3"><i>4</i><span>Evaluation of the alternative platform</span></li>
-            </ol>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="page-foot">
-      <p>Need a site with hosting and a domain?</p>
-      <div class="acts"><a class="btn primary" href="#contact" data-close>Start a project <span class="arr"><svg><use href="#i-arrow"/></svg></span></a><a class="btn ghost" href="#cloud">Next door: Cloud &amp; DevOps</a></div>
     </div>
   </div>
 </section>
 
-<!-- ===== PAGE: CLOUD ===== -->
-<section class="page" id="cloud" aria-labelledby="cloud-title" style="--door: var(--door-char)">
+<!-- PROCESS -->
+<section class="view" id="process">
   <div class="wrap">
-    <div class="page-head">
-      <div>
-        <p class="eyebrow">Cloud &amp; DevOps</p>
-        <h1 id="cloud-title" tabindex="-1">Deployment work on AWS</h1>
-        <p class="lede">CI/CD pipelines, containers, infrastructure as code, and monitoring with alerts on AWS.</p>
+    <div class="sec-head">
+      <div class="eyebrow">How I work</div>
+      <h2>Pay after the work is done</h2>
+      <p>A clear plan before the work starts, and 90% of the payment only after it is completed.</p>
+    </div>
+    <ol class="steps stagger">
+      <li><strong>Requirements</strong><span>I gather your requirements in a call or by message.</span></li>
+      <li><strong>Plan and presentation</strong><span>I explain the plan and share a presentation with the scope, timeline and quotation.</span></li>
+      <li><strong>10% advance</strong><span>A 10% advance on the quotation confirms the project.</span></li>
+      <li><strong>Delivery on schedule</strong><span>The full work is completed within the agreed number of days.</span></li>
+      <li><strong>Remaining 90%</strong><span>The balance is payable only after the complete work is delivered.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="view" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Skills</div>
+      <h2>Tools I have worked with</h2>
+    </div>
+    <dl class="stagger">
+      <div class="skill-row"><dt>Cloud<small>Amazon Web Services</small></dt><dd class="tiles">
+        <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-amazonec2"/></svg></i>EC2</span><span class="tile"><i>VPC</i>VPC</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-amazoniam"/></svg></i>IAM</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-amazons3"/></svg></i>S3</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-amazonroute53"/></svg></i>Route 53</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-awselasticloadbalancing"/></svg></i>Load Balancer</span><span class="tile"><i>ASG</i>Auto Scaling</span><span class="tile"><i>CF</i>CloudFront</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-amazoncloudwatch"/></svg></i>CloudWatch</span><span class="tile"><i>SNS</i>SNS</span>
+      </dd></div>
+      <div class="skill-row"><dt>DevOps<small>CI/CD, containers and automation</small></dt><dd class="tiles">
+        <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-git"/></svg></i>Git</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-githubactions"/></svg></i>GitHub Actions</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-jenkins"/></svg></i>Jenkins</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-docker"/></svg></i>Docker</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-kubernetes"/></svg></i>Kubernetes</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-terraform"/></svg></i>Terraform</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-ansible"/></svg></i>Ansible</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-apachemaven"/></svg></i>Apache Maven</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-sonarqube"/></svg></i>SonarQube</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-trivy"/></svg></i>Trivy</span>
+      </dd></div>
+      <div class="skill-row"><dt>Linux and servers<small>Administration and web servers</small></dt><dd class="tiles">
+        <span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-ubuntu"/></svg></i>Linux (Ubuntu)</span><span class="tile"><i>SSH</i>SSH</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-nginx"/></svg></i>Nginx</span><span class="tile"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-gnubash"/></svg></i>Bash scripting</span><span class="tile"><i>CRN</i>Cron jobs</span>
+      </dd></div>
+      <div class="skill-row"><dt>Zoho tools<small>E-commerce suite</small></dt><dd class="tiles">
+        <span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-zoho"/></svg></i>Zoho Commerce</span><span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-zoho"/></svg></i>Zoho Inventory</span><span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-zoho"/></svg></i>Zoho Flow</span><span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-zoho"/></svg></i>Zoho Books</span><span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-zoho"/></svg></i>Zoho Creator</span>
+      </dd></div>
+      <div class="skill-row"><dt>Shopify<small>Store administration</small></dt><dd class="tiles">
+        <span class="tile shop"><i><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-shopify"/></svg></i>Shopify admin</span><span class="tile shop"><i>CSV</i>Product and price import</span><span class="tile shop"><i>DLV</i>Delivery zones and charges</span>
+      </dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Contact</div>
+      <h2>Let us discuss your requirement</h2>
+      <p>Send a short message describing your requirement. I will respond with a plan and a quotation.</p>
+    </div>
+    <div class="contact stagger">
+      <div class="panel">
+        <div>
+          <div class="line">
+            <div><span class="label">Email</span><span class="value" id="email-value">nareshtech.it01@gmail.com</span></div>
+            <button class="copy" id="copy-email" type="button" data-copy="email-value">Copy</button>
+          </div>
+          <div class="line">
+            <div><span class="label">Mobile</span><span class="value" id="phone-value">+91 6382864356</span></div>
+            <button class="copy" id="copy-phone" type="button" data-copy="phone-value">Copy</button>
+          </div>
+          <div class="line">
+            <div><span class="label">LinkedIn</span><a class="value" href="https://www.linkedin.com/in/naresh-babu-m-3323843b9" target="_blank" rel="noopener">linkedin.com/in/naresh-babu-m-3323843b9</a></div>
+          </div>
+          <div class="line">
+            <div><span class="label">GitHub</span><a class="value" href="https://github.com/naresh-06-pvt" target="_blank" rel="noopener">github.com/naresh-06-pvt</a></div>
+          </div>
+        </div>
       </div>
-      <ul class="checks" aria-label="What is included">
-        <li>Application deployment on AWS</li>
-        <li>CI/CD pipelines with Jenkins and GitHub Actions</li>
-        <li>Containerisation with Docker and Kubernetes</li>
-        <li>Infrastructure as code with Terraform and Ansible</li>
-        <li>Monitoring and alerts with CloudWatch and SNS</li>
-      </ul>
-    </div>
-    <div class="stack">
-      <article class="proj" style="--i:0">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-shield"/></svg></span><span class="tags">DevSecOps · Jenkins, Docker</span></div>
-          <h2>CI/CD pipeline with security checks for a gaming application</h2>
-          <p class="sub">Cloud and DevOps project, August 2026</p>
-          <ul class="body">
-            <li>Jenkins retrieves the code from GitHub and runs the complete pipeline.</li>
-            <li>Maven builds the Java application and runs its automated tests.</li>
-            <li>Trivy scans for known vulnerabilities, and SonarQube analyses code quality before release.</li>
-            <li>The application is packaged as a Docker image and published.</li>
-          </ul>
-          <a class="link" href="https://github.com/naresh-06-pvt/Vivek-s-Gaming-Application" target="_blank" rel="noopener">github.com/naresh-06-pvt/Vivek-s-Gaming-Application <svg><use href="#i-ext"/></svg></a>
-        </div>
-        <div class="visual">
-          <div class="flow" data-flow>
-            <div class="flow-head"><span>Pipeline</span><span>7 stages</span></div>
-            <ol>
-              <li style="--n:0"><i>1</i><span>GitHub</span></li>
-              <li style="--n:1"><i>2</i><span>Jenkins</span></li>
-              <li style="--n:2"><i>3</i><span>Maven build and tests</span></li>
-              <li style="--n:3"><i>4</i><span>Trivy scan</span></li>
-              <li style="--n:4"><i>5</i><span>SonarQube</span></li>
-              <li style="--n:5"><i>6</i><span>Docker image</span></li>
-              <li style="--n:6"><i>7</i><span>Docker Hub</span></li>
-            </ol>
-          </div>
-        </div>
-      </article>
-      <article class="proj alt" style="--i:1">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-server"/></svg></span><span class="tags">AWS · Terraform, Kubernetes</span></div>
-          <h2>Education platform on AWS</h2>
-          <p class="sub">Cloud and DevOps project, March 2026</p>
-          <ul class="body">
-            <li>Provisioned the AWS network and servers with Terraform: VPC, public and private subnets, load balancer and EC2.</li>
-            <li>Automated server configuration with Ansible, with Nginx as the reverse proxy.</li>
-            <li>Containerised the frontend and backend with Docker, with Kubernetes manifests for deployment and scaling.</li>
-            <li>Configured 5 CloudWatch alarms with email alerts and wrote 6 Bash health-check scripts.</li>
-          </ul>
-          <a class="link" href="https://github.com/naresh-06-pvt/Unpaid-Education" target="_blank" rel="noopener">github.com/naresh-06-pvt/Unpaid-Education <svg><use href="#i-ext"/></svg></a>
-        </div>
-        <div class="visual">
-          <div class="flow" data-flow>
-            <div class="flow-head"><span>Infrastructure</span><span>7 stages</span></div>
-            <ol>
-              <li style="--n:0"><i>1</i><span>Terraform</span></li>
-              <li style="--n:1"><i>2</i><span>Ansible</span></li>
-              <li style="--n:2"><i>3</i><span>Docker</span></li>
-              <li style="--n:3"><i>4</i><span>Kubernetes</span></li>
-              <li style="--n:4"><i>5</i><span>GitHub Actions and Jenkins</span></li>
-              <li style="--n:5"><i>6</i><span>Auto Scaling, S3, CloudFront</span></li>
-              <li style="--n:6"><i>7</i><span>CloudWatch and SNS</span></li>
-            </ol>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="page-foot">
-      <p>Have an application that needs a proper deployment?</p>
-      <div class="acts"><a class="btn primary" href="#contact" data-close>Start a project <span class="arr"><svg><use href="#i-arrow"/></svg></span></a><a class="btn ghost" href="#ecommerce">Next door: E-commerce Tools</a></div>
+      <div class="panel dm">
+        <h3>Message me for</h3>
+        <ul class="checks">
+          <li>Website creation with hosting and a domain</li>
+          <li>Deployment work</li>
+          <li>E-commerce tools management</li>
+          <li>E-commerce support</li>
+        </ul>
+        <p>Pay 90% of the quotation after the work is completed.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== PAGE: E-COMMERCE ===== -->
-<section class="page" id="ecommerce" aria-labelledby="ecommerce-title" style="--door: var(--door-sage); --door-ink: #122018">
-  <div class="wrap">
-    <div class="page-head">
-      <div>
-        <p class="eyebrow">E-commerce Tools</p>
-        <h1 id="ecommerce-title" tabindex="-1">Zoho and Shopify, kept in order</h1>
-        <p class="lede">I manage the online store of Chennai Grocers, a retail business with two branches and a catalogue of more than 6,000 items, as the single point of support for Zoho Commerce, Zoho Inventory, Zoho Books, Zoho Creator and Shopify.</p>
-      </div>
-      <ul class="checks" aria-label="What is included">
-        <li>Administration of Zoho Commerce, Inventory, Books, Creator and Shopify</li>
-        <li>Bulk updates of products, prices and images</li>
-        <li>Stock reconciliation between systems</li>
-        <li>Shipping zones, delivery charges and order automation</li>
-        <li>Storefront theme customisation</li>
-      </ul>
-    </div>
-    <div class="stack">
-      <article class="proj" style="--i:0">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-truck"/></svg></span><span class="tags">E-commerce · Zoho Commerce, Zoho Flow</span></div>
-          <h2>Order-to-delivery automation</h2>
-          <p class="sub">Chennai Grocers, 2026</p>
-          <ul class="body">
-            <li>Integrated store orders with the delivery partner through Zoho Flow, so that each new order books a delivery automatically.</li>
-            <li>In live testing, a rider was assigned within about one minute of the order.</li>
-            <li>The delivery status is written back to the order in Zoho.</li>
-          </ul>
-        </div>
-        <div class="visual">
-          <div class="flow" data-flow>
-            <div class="flow-head"><span>Order flow</span><span>5 steps</span></div>
-            <ol>
-              <li style="--n:0"><i>1</i><span>Store order</span></li>
-              <li style="--n:1"><i>2</i><span>Zoho Flow</span></li>
-              <li style="--n:2"><i>3</i><span>Delivery partner booking</span></li>
-              <li style="--n:3"><i>4</i><span>Rider assigned</span></li>
-              <li style="--n:4"><i>5</i><span>Status updated in Zoho</span></li>
-            </ol>
-          </div>
-        </div>
-      </article>
-      <article class="proj alt" style="--i:1">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-tag"/></svg></span><span class="tags">E-commerce · Zoho, Shopify</span></div>
-          <h2>Bulk price update and stock reconciliation</h2>
-          <p class="sub">Chennai Grocers, 2026</p>
-          <ul class="body">
-            <li>Updated 1,075 Shopify product prices from Zoho in a single CSV import.</li>
-            <li>Compared live stock between Zoho and Shopify and reported 1,185 mismatches for correction.</li>
-            <li>Prepared stock and sales reports in Excel.</li>
-          </ul>
-        </div>
-        <div class="visual">
-          <div class="flow" data-flow>
-            <div class="flow-head"><span>Price update</span><span>4 steps</span></div>
-            <ol>
-              <li style="--n:0"><i>1</i><span>Zoho price list</span></li>
-              <li style="--n:1"><i>2</i><span>CSV file</span></li>
-              <li style="--n:2"><i>3</i><span>Shopify import, 1,075 prices</span></li>
-              <li style="--n:3"><i>4</i><span>Verification</span></li>
-            </ol>
-          </div>
-        </div>
-      </article>
-      <article class="proj" style="--i:2">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-image"/></svg></span><span class="tags">E-commerce · Product catalogue</span></div>
-          <h2>Product image management</h2>
-          <p class="sub">Chennai Grocers, 2026</p>
-          <ul class="body">
-            <li>Sourced product images from brand websites and verified each one against the actual pack.</li>
-            <li>Prepared 665 images for bulk upload, organised by SKU.</li>
-            <li>Audited 679 images already in the store and flagged 94 incorrect images for replacement.</li>
-            <li>Produced 36 category images for the store menu.</li>
-          </ul>
-        </div>
-        <div class="visual">
-          <div class="flow" data-flow>
-            <div class="flow-head"><span>Image flow</span><span>5 steps</span></div>
-            <ol>
-              <li style="--n:0"><i>1</i><span>Source the image</span></li>
-              <li style="--n:1"><i>2</i><span>Verify against the pack</span></li>
-              <li style="--n:2"><i>3</i><span>Edit to store standards</span></li>
-              <li style="--n:3"><i>4</i><span>Name by SKU</span></li>
-              <li style="--n:4"><i>5</i><span>Bulk upload</span></li>
-            </ol>
-          </div>
-        </div>
-      </article>
-      <article class="proj alt" style="--i:3">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-store"/></svg></span><span class="tags">E-commerce · Storefront</span></div>
-          <h2>Storefront theme and platform evaluation</h2>
-          <p class="sub">Chennai Grocers, 2026</p>
-          <ul class="body">
-            <li>Developed a Zoho Commerce theme with endless scroll, sorting and a brand filter.</li>
-            <li>Set up a trial store on an alternative platform with 115 products across 51 categories, loaded by CSV.</li>
-          </ul>
-        </div>
-        <div class="visual">
-          <ul class="figures" aria-label="Figures from the work">
-            <li><b>6,000+</b><span>items in the live catalogue</span></li>
-            <li><b>1,075</b><span>prices updated in one import</span></li>
-            <li><b>1,185</b><span>stock mismatches reported</span></li>
-            <li><b>665</b><span>images prepared for upload</span></li>
-            <li><b>94</b><span>wrong images flagged</span></li>
-            <li><b>36</b><span>category images produced</span></li>
-          </ul>
-        </div>
-      </article>
-    </div>
-    <div class="page-foot">
-      <p>Running a store on Zoho or Shopify?</p>
-      <div class="acts"><a class="btn primary" href="#contact" data-close>Start a project <span class="arr"><svg><use href="#i-arrow"/></svg></span></a><a class="btn ghost" href="#support">Next door: Support</a></div>
-    </div>
-  </div>
-</section>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Document viewer">
+  <div class="viewer-bar"><span id="viewer-title"></span><button type="button" id="viewer-close">Close</button></div>
+  <div class="viewer-body"><img id="viewer-img" alt=""></div>
+</div>
 
-<!-- ===== PAGE: SUPPORT ===== -->
-<section class="page" id="support" aria-labelledby="support-title" style="--door: var(--door-orange)">
-  <div class="wrap">
-    <div class="page-head">
-      <div>
-        <p class="eyebrow">E-commerce Support</p>
-        <h1 id="support-title" tabindex="-1">One contact for the whole store</h1>
-        <p class="lede">Day-to-day issue resolution, catalogue maintenance, and stock and sales reports, with one person answering for every tool the store runs on.</p>
-      </div>
-      <ul class="checks" aria-label="What is included">
-        <li>A single point of contact for all your store tools</li>
-        <li>Day-to-day issue resolution</li>
-        <li>Catalogue maintenance: new items, images and categories</li>
-        <li>Stock and sales reports</li>
-        <li>10% to confirm, 90% after the work is delivered</li>
-      </ul>
-    </div>
-    <div class="stack">
-      <article class="proj" style="--i:0">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-headset"/></svg></span><span class="tags">Ongoing · Since Sep 2026</span></div>
-          <h2>Chennai Grocers</h2>
-          <p class="sub">Development Support, CG Gourmet LLP</p>
-          <ul class="body">
-            <li>A retail business with two branches and more than 6,000 items.</li>
-            <li>I manage its e-commerce site and support all of its commerce tools.</li>
-            <li>Payment policy: 10% before the work begins and 90% after the work is completed.</li>
-          </ul>
-          <a class="link" href="https://www.chennaigrocers.com/" target="_blank" rel="noopener">www.chennaigrocers.com <svg><use href="#i-ext"/></svg></a>
-        </div>
-        <div class="visual client">
-          <a class="logo" href="https://www.chennaigrocers.com/" target="_blank" rel="noopener"><img src="proof/chennai-grocers-logo.png" alt="Chennai Grocers, everyday gourmet" width="480" height="162"></a>
-          <span class="policy"><b>10% / 90%</b> Paid after the work is done</span>
-        </div>
-      </article>
-      <article class="proj alt" style="--i:1">
-        <div>
-          <div class="meta"><span class="icon"><svg><use href="#i-card"/></svg></span><span class="tags">Proof of work</span></div>
-          <h2>Payslips and TDS worksheet</h2>
-          <p class="sub">Issued by Chennai Grocers (CG Gourmet LLP)</p>
-          <ul class="body">
-            <li>Payslips for September and October 2026, and the TDS worksheet for October 2026.</li>
-            <li>The bank account number and PAN are hidden for privacy.</li>
-          </ul>
-          <p class="note" style="margin-top:16px">Select a document to enlarge it.</p>
-        </div>
-        <div class="visual">
-          <div class="proof">
-            <button type="button" data-doc="proof/payslip-october-2026.jpg" data-title="Payslip, October 2026"><img src="proof/payslip-october-2026.jpg" alt="Payslip for October 2026 issued to Naresh Babu M" loading="lazy" width="1012" height="1432"><span>Payslip, Oct 2026</span></button>
-            <button type="button" data-doc="proof/payslip-september-2026.jpg" data-title="Payslip, September 2026"><img src="proof/payslip-september-2026.jpg" alt="Payslip for September 2026 issued to Naresh Babu M" loading="lazy" width="1012" height="1432"><span>Payslip, Sep 2026</span></button>
-            <button type="button" data-doc="proof/tds-worksheet-october-2026.jpg" data-title="TDS worksheet, October 2026"><img src="proof/tds-worksheet-october-2026.jpg" alt="TDS worksheet for October 2026 issued to Naresh Babu M" loading="lazy" width="1012" height="1432"><span>TDS, Oct 2026</span></button>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="page-foot">
-      <p>Want one person to answer for your store?</p>
-      <div class="acts"><a class="btn primary" href="#contact" data-close>Start a project <span class="arr"><svg><use href="#i-arrow"/></svg></span></a><a class="btn ghost" href="#web">Next door: Web Development</a></div>
-    </div>
-  </div>
-</section>
+<footer><div class="wrap">Naresh Babu M &middot; E-commerce operations, cloud and DevOps &middot; Chennai, India</div></footer>
 
-<dialog class="viewer" id="viewer">
-  <figure>
-    <img id="viewer-img" alt="">
-    <figcaption><span id="viewer-title"></span><button class="close" id="viewer-close" type="button">Close</button></figcaption>
-  </figure>
-</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* 3D scenes: a network globe in the hero and floating logo spheres in the tech stack */
+(function () {
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  if (!window.THREE) { root.classList.add('no3d'); return; }
+  var scenes = [];
 
-<script type="module" src="assets/site.js"></script>
+  function setup(canvas, fov) {
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
+    catch (e) { return null; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var s = { canvas: canvas, renderer: renderer, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(fov, 1, 0.1, 100), visible: true, px: 0, py: 0, inside: false, onSize: null, tick: null };
+    s.size = function () {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      s.camera.aspect = w / h;
+      if (s.onSize) s.onSize(w / h);
+      s.camera.updateProjectionMatrix();
+    };
+    window.addEventListener('pointermove', function (e) {
+      var r = canvas.getBoundingClientRect();
+      s.px = ((e.clientX - r.left) / r.width) * 2 - 1;
+      s.py = -(((e.clientY - r.top) / r.height) * 2 - 1);
+      s.inside = Math.abs(s.px) <= 1 && Math.abs(s.py) <= 1;
+    }, { passive: true });
+    scenes.push(s);
+    return s;
+  }
+
+  /* ---- hero: network globe ---- */
+  var g = setup(document.getElementById('globe3d'), 45);
+  if (!g) { root.classList.add('no3d'); return; }
+  g.camera.position.z = 7.4;
+  g.scene.add(new THREE.AmbientLight(0xffffff, 0.38));
+  var l1 = new THREE.PointLight(0xc4a1ff, 0.7, 30); l1.position.set(4, 4, 6); g.scene.add(l1);
+  var l2 = new THREE.PointLight(0x5eead4, 0.5, 30); l2.position.set(-5, -3, 4); g.scene.add(l2);
+  var globe = new THREE.Group(); g.scene.add(globe);
+  var core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), new THREE.MeshStandardMaterial({ color: 0x2a1f4d, emissive: 0x5b2fc4, emissiveIntensity: 0.55, roughness: 0.35, metalness: 0.3, flatShading: true }));
+  globe.add(core);
+  var shell = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.85, 1)), new THREE.LineBasicMaterial({ color: 0xc4a1ff, transparent: true, opacity: 0.55 }));
+  globe.add(shell);
+  var rings = [];
+  [[2.5, 0.5, 0.2, 0x5eead4], [2.95, -0.9, 0.5, 0xc4a1ff], [3.4, 1.25, -0.4, 0xffffff]].forEach(function (c, i) {
+    var holder = new THREE.Group();
+    holder.rotation.set(c[1], c[2], 0);
+    holder.add(new THREE.Mesh(new THREE.TorusGeometry(c[0], 0.012, 8, 120), new THREE.MeshBasicMaterial({ color: c[3], transparent: true, opacity: 0.55 })));
+    var node = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 20), new THREE.MeshStandardMaterial({ color: c[3], emissive: c[3], emissiveIntensity: 0.9 }));
+    holder.add(node);
+    globe.add(holder);
+    rings.push({ node: node, r: c[0], speed: 0.6 + i * 0.25, phase: i * 2.1 });
+  });
+  var starPos = [];
+  for (var i = 0; i < 320; i++) {
+    var v = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1).normalize().multiplyScalar(4 + Math.random() * 3.5);
+    starPos.push(v.x, v.y, v.z);
+  }
+  var starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+  var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.035, transparent: true, opacity: 0.7 }));
+  g.scene.add(stars);
+  /* ---- 3D character working at a desk, built from simple shapes ---- */
+  function pm(c, rough, metal) {
+    return new THREE.MeshStandardMaterial({ color: new THREE.Color(c).convertSRGBToLinear(), roughness: rough === undefined ? 0.7 : rough, metalness: metal || 0 });
+  }
+  function tex(w, h, draw, rx, ry) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    var t = new THREE.CanvasTexture(c);
+    t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
+    if (rx) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); }
+    return t;
+  }
+  var seed = 11;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var UP = new THREE.Vector3(0, 1, 0);
+  function V(x, y, z) { return new THREE.Vector3(x, y, z); }
+  /* a rounded limb from a to b; r1 is the radius at a, r2 at b */
+  function limb(a, b, r1, m, r2) {
+    if (r2 === undefined) r2 = r1;
+    var grp = new THREE.Group(), d = b.clone().sub(a), len = d.length();
+    grp.position.copy(a);
+    grp.quaternion.setFromUnitVectors(UP, d.clone().normalize());
+    var c = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, len, 28), m); c.position.y = len / 2; grp.add(c);
+    grp.add(new THREE.Mesh(new THREE.SphereGeometry(r1, 28, 18), m));
+    var end = new THREE.Mesh(new THREE.SphereGeometry(r2, 28, 18), m); end.position.y = len; grp.add(end);
+    grp.userData.len = len;
+    return grp;
+  }
+  function box(w, h, d, m, x, y, z) { var o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); return o; }
+  function ball(r, m, x, y, z, sx, sy, sz) {
+    var o = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), m); o.position.set(x, y, z);
+    if (sx) o.scale.set(sx, sy, sz);
+    return o;
+  }
+  function cyl(rt, rb, h, m, x, y, z) { var o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 36), m); o.position.set(x, y, z); return o; }
+  function shadows(o) { o.traverse(function (n) { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); }
+
+  var P = { skin: pm(0xa5673f, 0.58), hair: pm(0x0f0c0b, 0.92), fade: pm(0x241b17, 0.92), shirt: pm(0x2a2523, 0.82), pants: pm(0x27314d, 0.85), shoe: pm(0xf1efe9, 0.6), sole: pm(0x1a1a1d, 0.8), eye: pm(0xffffff, 0.25), iris: pm(0x2b160c, 0.3), lip: pm(0x6e3530, 0.6), button: pm(0xd9d6cf, 0.4) };
+
+  /* a seated person facing +x, proportioned like an adult: thick wavy hair with short sides,
+     moustache, chin beard, dark collared shirt with rolled sleeves */
+  function buildPerson(pose) {
+    var p = new THREE.Group(), arms = [];
+    p.add(ball(0.27, P.pants, 0, 1.06, 0, 1, 0.8, 1.25));
+    var torso = limb(V(0, 1.1, 0), V(0.08, 1.78, 0), 0.26, P.shirt, 0.29); torso.scale.z = 1.25; p.add(torso);
+    p.add(limb(V(0.08, 1.8, 0.31), V(0.08, 1.8, -0.31), 0.13, P.shirt));
+    var collar = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.04, 10, 28), P.shirt); collar.position.set(0.1, 1.93, 0); collar.rotation.x = Math.PI / 2; p.add(collar);
+    p.add(box(0.012, 0.6, 0.035, P.sole, 0.325, 1.5, 0));
+    [1.7, 1.55, 1.4, 1.25].forEach(function (y) { p.add(ball(0.016, P.button, (y - 1.1) / 0.68 * 0.08 + 0.275, y, 0)); });
+    [0.17, -0.17].forEach(function (z) {
+      p.add(limb(V(0.02, 1.03, z), V(0.74, 1.05, z), 0.16, P.pants, 0.12));
+      p.add(limb(V(0.74, 1.05, z), V(0.8, 0.2, z), 0.115, P.pants, 0.085));
+      p.add(ball(0.13, P.shoe, 0.92, 0.1, z, 1.9, 0.62, 0.85));
+      p.add(box(0.44, 0.04, 0.2, P.sole, 0.92, 0.025, z));
+    });
+    [1, -1].forEach(function (s) {
+      var sh = V(0.08, 1.8, 0.4 * s), el = V(pose.elbow[0], pose.elbow[1], pose.elbow[2] * s), ha = V(pose.hand[0], pose.hand[1], pose.hand[2] * s);
+      var up = limb(sh, el, 0.105, P.shirt, 0.088); p.add(up);
+      var fore = limb(el, ha, 0.075, P.skin, 0.058);
+      fore.add(ball(0.072, P.skin, 0, fore.userData.len + 0.06, 0, 0.85, 1.3, 0.55));
+      fore.add(ball(0.03, P.skin, 0.04, fore.userData.len + 0.03, 0.03 * s));
+      fore.userData.upper = up; fore.userData.sh = sh; fore.userData.l1 = up.userData.len; fore.userData.side = s;
+      p.add(fore); arms.push(fore);
+    });
+    p.add(limb(V(0.09, 1.88, 0), V(0.12, 2.16, 0), 0.085, P.skin, 0.08));
+    var head = new THREE.Group(); head.position.set(0.14, 2.4, 0); p.add(head);
+    head.add(ball(0.245, P.skin, 0, 0, 0, 1.02, 1.12, 0.9));
+    head.add(ball(0.19, P.skin, 0.05, -0.13, 0, 1, 0.9, 0.88));
+    [0.215, -0.215].forEach(function (z) { head.add(ball(0.05, P.skin, -0.02, -0.02, z, 0.6, 1, 0.45)); });
+    var fade = new THREE.Mesh(new THREE.SphereGeometry(0.25, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.6), P.fade);
+    fade.scale.set(1.02, 1.12, 0.9); fade.rotation.z = 0.55; head.add(fade);
+    for (var i = 0; i < 95; i++) {
+      var th = Math.pow(rnd(), 0.75) * 1.2, ph = rnd() * Math.PI * 2;
+      var R = 0.25 + (th < 0.7 ? rnd() * 0.075 : 0);
+      var cx = Math.sin(th) * Math.cos(ph) * R * 1.02 + 0.015, cy = Math.cos(th) * R * 1.12 + 0.05, cz = Math.sin(th) * Math.sin(ph) * R * 0.9;
+      var cr = 0.05 + rnd() * 0.045;
+      if (cx > 0.15 && cy < 0.17) continue;
+      head.add(ball(cr, P.hair, cx, cy, cz));
+    }
+    [[0.17, 0.27, 0], [0.19, 0.24, 0.08], [0.19, 0.24, -0.08], [0.1, 0.33, 0.03], [0.08, 0.33, -0.06]].forEach(function (q) { head.add(ball(0.085, P.hair, q[0], q[1], q[2])); });
+    [0.085, -0.085].forEach(function (z) {
+      head.add(ball(0.03, P.eye, 0.225, 0.03, z, 0.5, 0.7, 1));
+      head.add(ball(0.017, P.iris, 0.243, 0.03, z));
+      head.add(box(0.02, 0.016, 0.085, P.hair, 0.232, 0.085, z));
+      head.add(limb(V(0.262, -0.105, 0), V(0.238, -0.126, z * 0.9), 0.017, P.hair));
+      [[0.13, -0.24, 0.1], [0.08, -0.21, 0.16], [0.03, -0.16, 0.2]].forEach(function (b) { head.add(ball(0.04, P.hair, b[0], b[1], b[2] * (z > 0 ? 1 : -1))); });
+    });
+    head.add(limb(V(0.235, 0.03, 0), V(0.272, -0.06, 0), 0.02, P.skin, 0.032));
+    head.add(box(0.015, 0.014, 0.07, P.lip, 0.25, -0.143, 0));
+    head.add(ball(0.085, P.hair, 0.17, -0.25, 0, 1, 0.6, 1.1));
+    head.add(ball(0.035, P.hair, 0.225, -0.19, 0));
+    return { group: p, head: head, arms: arms, torso: torso };
+  }
+  /* move an arm so that its wrist reaches a point (shoulder and arm lengths stay fixed) */
+  function reach(fore, H) {
+    var u = fore.userData, S = u.sh, d = H.clone().sub(S);
+    var dist = Math.min(d.length(), u.l1 + u.len - 0.01);
+    d.normalize();
+    var along = (u.l1 * u.l1 - u.len * u.len + dist * dist) / (2 * dist);
+    var out = Math.sqrt(Math.max(u.l1 * u.l1 - along * along, 0));
+    var pole = V(-0.15, -1, 0.5 * u.side);
+    pole.sub(d.clone().multiplyScalar(pole.dot(d))).normalize();
+    var E = S.clone().add(d.clone().multiplyScalar(along)).add(pole.multiplyScalar(out));
+    var W = S.clone().add(d.multiplyScalar(dist));
+    u.upper.quaternion.setFromUnitVectors(UP, E.clone().sub(S).normalize());
+    fore.position.copy(E);
+    fore.quaternion.setFromUnitVectors(UP, W.sub(E).normalize());
+  }
+  function ease(a, b, x) { x = Math.min(Math.max((x - a) / (b - a), 0), 1); return x * x * (3 - 2 * x); }
+
+  g.tick = function (t) {
+    globe.rotation.y = t * 0.25 + g.px * 0.5;
+    globe.rotation.x += ((g.py * -0.35) - globe.rotation.x) * 0.05;
+    core.rotation.y = -t * 0.6; core.rotation.x = t * 0.3;
+    stars.rotation.y = t * 0.03;
+    rings.forEach(function (r) {
+      var a = t * r.speed + r.phase;
+      r.node.position.set(Math.cos(a) * r.r, Math.sin(a) * r.r, 0);
+    });
+  };
+
+  /* ---- second scene: working on a laptop in a room, seen from a moving camera ---- */
+  var rm = setup(document.getElementById('room3d'), 32);
+  if (rm) {
+    rm.renderer.outputEncoding = THREE.sRGBEncoding;
+    rm.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    rm.renderer.toneMappingExposure = 1.2;
+    rm.renderer.shadowMap.enabled = true;
+    rm.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    /* textures drawn in code */
+    var floorTex = tex(512, 512, function (x, w, h) {
+      for (var r = 0; r < 8; r++) {
+        var off = (r % 2) * 90;
+        for (var cI = -1; cI < 4; cI++) {
+          var sh = 118 + Math.floor(rnd() * 34);
+          x.fillStyle = 'rgb(' + sh + ',' + Math.floor(sh * 0.66) + ',' + Math.floor(sh * 0.42) + ')';
+          x.fillRect(cI * 180 + off, r * 64, 178, 62);
+          x.strokeStyle = 'rgba(40,22,10,0.22)';
+          for (var gI = 0; gI < 5; gI++) { var gy = r * 64 + 6 + rnd() * 50; x.beginPath(); x.moveTo(cI * 180 + off, gy); x.lineTo(cI * 180 + off + 178, gy + rnd() * 6 - 3); x.stroke(); }
+        }
+      }
+    }, 3, 3);
+    var deskTex = tex(256, 256, function (x, w, h) {
+      x.fillStyle = '#c9a57a'; x.fillRect(0, 0, w, h);
+      x.strokeStyle = 'rgba(90,55,25,0.25)';
+      for (var i = 0; i < 40; i++) { var y = rnd() * h; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(w * 0.3, y + rnd() * 10 - 5, w * 0.6, y + rnd() * 10 - 5, w, y + rnd() * 8 - 4); x.stroke(); }
+    });
+    var rugTex = tex(512, 512, function (x, w, h) {
+      x.fillStyle = '#6b3f4a'; x.fillRect(0, 0, w, h);
+      x.strokeStyle = '#e3cfa8'; x.lineWidth = 10; x.strokeRect(28, 28, w - 56, h - 56);
+      x.lineWidth = 3; x.strokeRect(56, 56, w - 112, h - 112);
+      x.fillStyle = '#8a5560';
+      for (var i = 0; i < 6; i++) for (var j = 0; j < 6; j++) { x.save(); x.translate(96 + i * 64, 96 + j * 64); x.rotate(Math.PI / 4); x.fillRect(-16, -16, 32, 32); x.restore(); }
+    });
+    var codeTex = tex(512, 288, function (x, w, h) {
+      x.fillStyle = '#0f1420'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#1b2233'; x.fillRect(0, 0, 70, h); x.fillRect(0, 0, w, 20);
+      var cols = ['#7dd3fc', '#c4a1ff', '#5eead4', '#fca5a5', '#e5e7eb', '#fcd34d'];
+      for (var r = 0; r < 15; r++) {
+        var px = 86 + (r % 4) * 14;
+        for (var s = 0; s < 4 && px < w - 40; s++) { var len = 24 + rnd() * 90; x.fillStyle = cols[Math.floor(rnd() * cols.length)]; x.fillRect(px, 32 + r * 16, len, 7); px += len + 10; }
+      }
+    });
+    var skyTex = tex(256, 256, function (x, w, h) {
+      var gr = x.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#27376b'); gr.addColorStop(0.55, '#c9739a'); gr.addColorStop(1, '#ffc58a');
+      x.fillStyle = gr; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#fff4d6'; x.beginPath(); x.arc(180, 170, 20, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#1c1f33';
+      for (var i = 0; i < 9; i++) { var bw = 18 + rnd() * 26, bh = 20 + rnd() * 50; x.fillRect(i * 30, h - bh, bw, bh); }
+    });
+    var artTex = tex(256, 320, function (x, w, h) {
+      x.fillStyle = '#efe6d6'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#d98f5c'; x.beginPath(); x.arc(150, 120, 62, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#3f5f6b'; x.fillRect(30, 180, 200, 90);
+      x.fillStyle = '#23323a'; x.beginPath(); x.moveTo(30, 270); x.lineTo(110, 150); x.lineTo(190, 270); x.fill();
+    });
+    var keysTex = tex(256, 96, function (x, w, h) {
+      x.fillStyle = '#17181c'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#34363d';
+      for (var r = 0; r < 5; r++) for (var cI = 0; cI < 15; cI++) x.fillRect(5 + cI * 16.5, 5 + r * 18, 13.5, 14);
+    });
+
+    var R = { wall: pm(0xd6cfc4, 0.95), wall2: pm(0xc9c1b5, 0.95), trim: pm(0xf4f1ea, 0.6), metal: pm(0x1c1d21, 0.45, 0.6), fabric: pm(0x2c2f3a, 0.95), sofa: pm(0x5a6475, 0.95), sofa2: pm(0x4c5565, 0.95), cushion: pm(0xd9a441, 0.95), curtain: pm(0x8a93a8, 0.95), pot: pm(0xb7653f, 0.8), leaf: pm(0x2f7d4f, 0.7), plastic: pm(0x24262c, 0.5), silver: pm(0xb8bcc6, 0.35, 0.7), mug: pm(0xf5f2ea, 0.35), coffee: pm(0x3b2416, 0.4), shade: pm(0xf6e3c0, 0.9), paper: pm(0xf2efe6, 0.9), shelf: pm(0x6b4a33, 0.75) };
+    var floorM = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.55 });
+    var deskM = new THREE.MeshStandardMaterial({ map: deskTex, roughness: 0.5 });
+    var rugM = new THREE.MeshStandardMaterial({ map: rugTex, roughness: 1 });
+    R.shade.emissive = new THREE.Color(0xffb866); R.shade.emissiveIntensity = 0.55; R.shade.side = THREE.DoubleSide;
+
+    var room = new THREE.Group(); room.position.set(-0.3, -1.75, 0); rm.scene.add(room);
+    room.add(box(8.6, 0.12, 6.6, floorM, 0.6, -0.06, 0));
+    room.add(box(8.6, 4.8, 0.12, R.wall, 0.6, 2.4, -3.3));
+    room.add(box(0.12, 4.8, 6.6, R.wall2, -3.7, 2.4, 0));
+    room.add(box(8.6, 0.16, 0.05, R.trim, 0.6, 0.08, -3.22));
+    room.add(box(0.05, 0.16, 6.6, R.trim, -3.62, 0.08, 0));
+    var rug = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 3.4), rugM); rug.rotation.x = -Math.PI / 2; rug.position.set(0.9, 0.012, 0.5); room.add(rug);
+
+    /* window with a dusk sky, a sill and curtains */
+    room.add(box(2.3, 2.0, 0.1, R.trim, 0.2, 2.75, -3.22));
+    var sky = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.8), new THREE.MeshBasicMaterial({ map: skyTex })); sky.position.set(0.2, 2.75, -3.16); room.add(sky);
+    room.add(box(0.05, 1.8, 0.06, R.trim, 0.2, 2.75, -3.15));
+    room.add(box(2.1, 0.05, 0.06, R.trim, 0.2, 2.75, -3.15));
+    room.add(box(2.5, 0.07, 0.22, R.trim, 0.2, 1.72, -3.14));
+    room.add(limb(V(-1.3, 3.95, -3.1), V(1.7, 3.95, -3.1), 0.025, R.metal));
+    [-1.15, -1.0, -0.86, 1.26, 1.4, 1.55].forEach(function (cxp) { room.add(cyl(0.085, 0.095, 2.45, R.curtain, cxp, 2.72, -3.1)); });
+
+    /* bookshelf against the back wall */
+    var bs = new THREE.Group(); bs.position.set(3.6, 0, -3.02); room.add(bs);
+    bs.add(box(0.06, 3.2, 0.42, R.shelf, -0.75, 1.6, 0)); bs.add(box(0.06, 3.2, 0.42, R.shelf, 0.75, 1.6, 0));
+    bs.add(box(1.56, 3.2, 0.03, R.shelf, 0, 1.6, -0.2));
+    var bookCols = [0x7a2e2e, 0x2e4a6b, 0x3f6b4a, 0xc9a24a, 0x4a3f6b, 0xd9d2c4, 0x8a4a2e, 0x2f2f33];
+    [0.04, 0.68, 1.32, 1.96, 2.6, 3.18].forEach(function (sy, row) {
+      bs.add(box(1.5, 0.05, 0.42, R.shelf, 0, sy, 0));
+      if (row > 4) return;
+      var bx = -0.68;
+      while (bx < 0.55) {
+        var bw = 0.05 + rnd() * 0.06, bh = 0.36 + rnd() * 0.2;
+        if (rnd() < 0.14) { bx += 0.16; continue; }
+        var bk = box(bw, bh, 0.28, pm(bookCols[Math.floor(rnd() * bookCols.length)], 0.8), bx + bw / 2, sy + 0.025 + bh / 2, 0.02);
+        if (rnd() < 0.12) bk.rotation.z = -0.18;
+        bs.add(bk); bx += bw + 0.008;
+      }
+    });
+
+    /* framed picture and clock */
+    room.add(box(1.0, 1.25, 0.05, R.plastic, -2.3, 2.9, -3.21));
+    var art = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.1), new THREE.MeshStandardMaterial({ map: artTex, roughness: 0.9 })); art.position.set(-2.3, 2.9, -3.18); room.add(art);
+    var clock = cyl(0.3, 0.3, 0.04, R.trim, -3.62, 3.3, 1.2); clock.rotation.z = Math.PI / 2; room.add(clock);
+    var hand1 = box(0.02, 0.2, 0.02, R.plastic, -3.59, 3.38, 1.2); room.add(hand1);
+    var hand2 = box(0.02, 0.02, 0.15, R.plastic, -3.59, 3.3, 1.27); room.add(hand2);
+
+    /* sofa against the side wall */
+    var sofa = new THREE.Group(); sofa.position.set(-2.9, 0, 0.4); room.add(sofa);
+    sofa.add(box(1.25, 0.42, 2.9, R.sofa2, 0, 0.3, 0));
+    [-0.72, 0.72].forEach(function (z) { sofa.add(box(1.0, 0.2, 1.38, R.sofa, 0.1, 0.6, z)); });
+    sofa.add(box(0.35, 1.0, 2.9, R.sofa2, -0.48, 0.85, 0));
+    [-0.72, 0.72].forEach(function (z) { var bc = box(0.24, 0.62, 1.3, R.sofa, -0.24, 1.02, z); bc.rotation.z = -0.15; sofa.add(bc); });
+    [1.55, -1.55].forEach(function (z) { sofa.add(box(1.25, 0.85, 0.24, R.sofa2, 0, 0.5, z)); });
+    var pillow = box(0.16, 0.46, 0.46, R.cushion, -0.05, 0.92, 1.05); pillow.rotation.z = -0.35; pillow.rotation.y = 0.3; sofa.add(pillow);
+    [[-0.5, -1.35], [0.5, -1.35], [-0.5, 1.35], [0.5, 1.35]].forEach(function (q) { sofa.add(cyl(0.04, 0.03, 0.1, R.shelf, q[0], 0.05, q[1])); });
+
+    /* floor lamp */
+    room.add(cyl(0.3, 0.32, 0.04, R.metal, -3.0, 0.02, -2.6));
+    room.add(limb(V(-3.0, 0, -2.6), V(-3.0, 2.85, -2.6), 0.028, R.metal));
+    var shade = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.42, 0.52, 32, 1, true), R.shade); shade.position.set(-3.0, 3.0, -2.6); room.add(shade);
+    var lampLight = new THREE.PointLight(0xffb46b, 1.1, 10, 2); lampLight.position.set(-2.9, 2.7, -2.4); room.add(lampLight);
+
+    /* plant */
+    var plant = new THREE.Group(); plant.position.set(-3.0, 0, 2.6); room.add(plant);
+    plant.add(cyl(0.3, 0.22, 0.52, R.pot, 0, 0.26, 0));
+    plant.add(cyl(0.27, 0.27, 0.03, R.coffee, 0, 0.51, 0));
+    for (var lf = 0; lf < 11; lf++) {
+      var stem = new THREE.Group(); stem.position.set(0, 0.5, 0); stem.rotation.y = lf * 2.4;
+      var leafLen = 0.75 + rnd() * 0.55, tilt = 0.25 + rnd() * 0.75;
+      var leaf = ball(0.5, R.leaf, 0, leafLen * 0.5, 0, 0.07, leafLen, 0.36);
+      var holder = new THREE.Group(); holder.rotation.z = -tilt; holder.add(leaf); stem.add(holder); plant.add(stem);
+    }
+
+    /* work station: office chair, desk, monitor, keyboard, mouse, mug and the person */
+    var st = new THREE.Group(); st.position.set(0.2, 0, 0.5); room.add(st);
+    st.add(box(0.95, 0.12, 0.95, R.fabric, 0.05, 0.82, 0));
+    var backRest = box(0.1, 0.95, 0.85, R.fabric, -0.44, 1.5, 0); backRest.rotation.z = 0.08; st.add(backRest);
+    st.add(limb(V(-0.36, 0.84, 0), V(-0.42, 1.1, 0), 0.04, R.metal));
+    st.add(cyl(0.05, 0.05, 0.56, R.silver, 0.05, 0.5, 0));
+    for (var w5 = 0; w5 < 5; w5++) {
+      var an = w5 * Math.PI * 2 / 5 + 0.3;
+      st.add(limb(V(0.05, 0.22, 0), V(0.05 + Math.cos(an) * 0.5, 0.1, Math.sin(an) * 0.5), 0.035, R.metal));
+      st.add(ball(0.06, R.plastic, 0.05 + Math.cos(an) * 0.5, 0.06, Math.sin(an) * 0.5));
+    }
+    st.add(box(1.4, 0.06, 2.3, deskM, 1.35, 1.3, 0));
+    [[0.72, -1.08], [0.72, 1.08], [1.98, -1.08], [1.98, 1.08]].forEach(function (q) { st.add(limb(V(q[0], 1.28, q[1]), V(q[0], 0, q[1]), 0.035, R.metal)); });
+    st.add(limb(V(1.98, 0.35, -1.08), V(1.98, 0.35, 1.08), 0.025, R.metal));
+    st.add(box(0.3, 0.02, 0.42, R.plastic, 1.8, 1.34, 0));
+    st.add(limb(V(1.84, 1.34, 0), V(1.84, 1.72, 0), 0.035, R.plastic));
+    st.add(box(0.05, 0.74, 1.27, R.plastic, 1.78, 1.97, 0));
+    var screen = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.67), new THREE.MeshBasicMaterial({ map: codeTex })); screen.position.set(1.752, 1.97, 0); screen.rotation.y = -Math.PI / 2; st.add(screen);
+    st.add(ball(0.05, R.silver, 1.81, 1.97, 0, 0.3, 1, 1));
+    st.add(box(0.3, 0.03, 0.8, R.plastic, 1.02, 1.345, 0));
+    var keys = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.76), new THREE.MeshStandardMaterial({ map: keysTex, roughness: 0.6 })); keys.rotation.x = -Math.PI / 2; keys.rotation.z = Math.PI / 2; keys.position.set(1.02, 1.362, 0); st.add(keys);
+    st.add(ball(0.06, R.plastic, 1.05, 1.35, -0.62, 1.5, 0.6, 1));
+    st.add(box(0.34, 0.025, 0.26, R.paper, 1.5, 1.343, -0.82));
+    st.add(cyl(0.09, 0.07, 0.14, R.pot, 1.75, 1.4, 0.95));
+    [[0, 0.16, 0], [0.07, 0.12, 0.04], [-0.06, 0.13, -0.05], [0.01, 0.24, 0.02]].forEach(function (q) { st.add(ball(0.08, R.leaf, 1.75 + q[0], 1.47 + q[1], 0.95 + q[2])); });
+    var screenLight = new THREE.PointLight(0x9fd8ff, 0.55, 3.5, 2); screenLight.position.set(1.45, 1.95, 0); st.add(screenLight);
+
+    var you = buildPerson({ elbow: [0.36, 1.3, 0.44], hand: [0.9, 1.44, 0.25] });
+    st.add(you.group);
+    var mug = new THREE.Group();
+    mug.add(cyl(0.085, 0.075, 0.18, R.mug, 0, 0, 0));
+    mug.add(cyl(0.07, 0.07, 0.01, R.coffee, 0, 0.088, 0));
+    var handle = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.014, 8, 20), R.mug); handle.position.set(0, 0, 0.1); handle.rotation.y = Math.PI / 2; mug.add(handle);
+    var MUG_REST = V(1.2, 1.42, 0.66), MUG_MOUTH = V(0.52, 2.27, 0.08);
+    var HAND_KEYS = V(0.9, 1.44, 0.25), HAND_KEYS2 = V(0.9, 1.44, -0.25), HAND_MUG = V(1.06, 1.46, 0.66), HAND_MOUTH = V(0.38, 2.31, 0.08);
+    var handA = V(0, 0, 0), handB = V(0, 0, 0);
+    mug.position.copy(MUG_REST); st.add(mug);
+
+    shadows(room);
+    sky.castShadow = false; screen.castShadow = false; shade.castShadow = false; rug.castShadow = false;
+
+    /* lights: soft sky fill, one main light with shadows, the warm lamp and the screen glow */
+    rm.scene.add(new THREE.HemisphereLight(0xcdd8ff, 0x4a3828, 0.55));
+    var sun = new THREE.DirectionalLight(0xfff0dd, 1.05); sun.position.set(4.5, 7.5, 5.5); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = -7; sun.shadow.camera.right = 7; sun.shadow.camera.top = 7; sun.shadow.camera.bottom = -7;
+    sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 26; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
+    rm.scene.add(sun);
+
+    rm.tick = function (t) {
+      var a = 0.72 + Math.sin(t * 0.2) * 0.3 + rm.px * 0.12;
+      rm.camera.position.set(Math.sin(a) * 10.6, 2.3 + Math.sin(t * 0.16) * 0.4, Math.cos(a) * 10.6);
+      rm.camera.lookAt(0.3, 0.05, 0);
+      /* cycle: type, reach for the mug, drink, put it back on the desk, type again */
+      var c = t % 13;
+      var toMug = ease(5, 5.9, c) - ease(9.6, 10.5, c);
+      var toMouth = ease(6.1, 7.1, c) - ease(8.5, 9.4, c);
+      var typing = 1 - Math.min(toMug * 3, 1), bob = Math.sin(t * 9) * 0.025;
+      handA.copy(HAND_KEYS).lerp(HAND_MUG, toMug).lerp(HAND_MOUTH, toMouth);
+      handA.y += bob * typing + Math.sin(toMug * Math.PI) * 0.12 * (1 - toMouth);
+      reach(you.arms[0], handA);
+      handB.copy(HAND_KEYS2); handB.y -= bob * (1 - toMouth);
+      reach(you.arms[1], handB);
+      mug.position.copy(MUG_REST).lerp(MUG_MOUTH, toMouth);
+      mug.rotation.z = toMouth * 0.5 + (toMouth > 0.98 ? Math.sin(t * 2) * 0.06 : 0);
+      you.head.rotation.z += ((toMouth * 0.16 - 0.06 * typing) - you.head.rotation.z) * 0.08;
+      you.head.rotation.y = Math.sin(t * 0.45) * 0.1 * typing;
+      var breath = 1 + Math.sin(t * 1.6) * 0.012;
+      you.torso.scale.x = breath; you.torso.scale.z = 1.25 * breath;
+      screenLight.intensity = 0.5 + Math.sin(t * 5) * 0.06;
+    };
+  }
+
+  /* ---- tech stack: logo spheres ---- */
+  var colours = { zoho: '#E42527', shopify: '#7AB55C', amazonaws: '#232F3E', amazonec2: '#FF9900', amazons3: '#569A31', docker: '#2496ED', kubernetes: '#326CE5', jenkins: '#D24939', terraform: '#844FBA', ansible: '#EE0000', githubactions: '#2088FF', git: '#F05032', linux: '#1B1B1B', nginx: '#009639', sonarqube: '#4E9BCD', trivy: '#1904DA', apachemaven: '#C71A36', gnubash: '#4EAA25' };
+  var b = setup(document.getElementById('balls3d'), 16);
+  if (b) {
+    b.scene.add(new THREE.AmbientLight(0xffffff, 0.42));
+    var bl = new THREE.DirectionalLight(0xffffff, 0.62); bl.position.set(4, 7, 9); b.scene.add(bl);
+    var bl2 = new THREE.PointLight(0xc4a1ff, 0.7, 60); bl2.position.set(-7, -5, 7); b.scene.add(bl2);
+    var balls = [];
+    var geo = new THREE.SphereGeometry(0.66, 40, 40);
+    Object.keys(colours).forEach(function (slug) {
+      var path = document.querySelector('#lg-' + slug + ' path');
+      if (!path) return;
+      var c = document.createElement('canvas'); c.width = 512; c.height = 256;
+      var x = c.getContext('2d');
+      x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 512, 256);
+      var shape = new Path2D(path.getAttribute('d'));
+      [128, 384].forEach(function (cx) {
+        x.save(); x.translate(cx - 62, 128 - 62); x.scale(124 / 24, 124 / 24);
+        x.fillStyle = colours[slug]; x.fill(shape); x.restore();
+      });
+      var tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.32, metalness: 0.05 }));
+      m.rotation.y = Math.random() * Math.PI * 2;
+      b.scene.add(m);
+      balls.push({ mesh: m, hx: 0, hy: 0, ox: 0, oy: 0, phase: Math.random() * 6.28, speed: 0.6 + Math.random() * 0.6, spin: 0.25 + Math.random() * 0.35 });
+    });
+    var halfW = 5, halfH = 3;
+    b.onSize = function (aspect) {
+      var cols = aspect > 1.7 ? 6 : aspect > 1.05 ? 4 : 3;
+      var rows = Math.ceil(balls.length / cols);
+      var gapX = 1.7, gapY = 1.65;
+      var needH = rows * gapY + 0.9, needW = cols * gapX + 0.9;
+      var tan = Math.tan((16 / 2) * Math.PI / 180);
+      b.camera.position.z = Math.max(needH / 2 / tan, needW / 2 / (tan * aspect));
+      halfH = b.camera.position.z * tan; halfW = halfH * aspect;
+      balls.forEach(function (o, i) {
+        var col = i % cols, row = Math.floor(i / cols);
+        o.hx = (col - (cols - 1) / 2) * gapX + (row % 2 ? 0.28 : -0.28);
+        o.hy = ((rows - 1) / 2 - row) * gapY;
+      });
+    };
+    b.tick = function (t) {
+      var mx = b.px * halfW, my = b.py * halfH;
+      balls.forEach(function (o) {
+        var tx = 0, ty = 0;
+        if (b.inside) {
+          var dx = o.hx - mx, dy = o.hy - my, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 2.1 && d > 0.001) { var push = (2.1 - d) * 0.75; tx = dx / d * push; ty = dy / d * push; }
+        }
+        o.ox += (tx - o.ox) * 0.08; o.oy += (ty - o.oy) * 0.08;
+        o.mesh.position.set(o.hx + o.ox, o.hy + o.oy + Math.sin(t * o.speed + o.phase) * 0.16, Math.cos(t * o.speed * 0.7 + o.phase) * 0.35);
+        o.mesh.rotation.y = Math.sin(t * o.spin * 1.6 + o.phase) * 0.75 + o.ox * 0.6;
+        o.mesh.rotation.x = Math.cos(t * o.spin + o.phase) * 0.18 - o.oy * 0.4;
+      });
+    };
+  }
+
+  scenes.forEach(function (s) { s.size(); });
+  window.addEventListener('resize', function () { scenes.forEach(function (s) { s.size(); }); });
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { scenes.forEach(function (s) { if (s.canvas === e.target) { s.visible = e.isIntersecting; if (s.visible) s.size(); } }); });
+    });
+    scenes.forEach(function (s) { seen.observe(s.canvas); });
+  }
+  var start = performance.now();
+  function frame(now) {
+    var t = (now - start) / 1000;
+    scenes.forEach(function (s) { if (!s.visible) return; if (s.tick) s.tick(t); s.renderer.render(s.scene, s.camera); });
+    if (!calm) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* pointer glow and 3D tilt on cards */
+(function () {
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var glow = document.getElementById('cursor-glow');
+  if (calm || !fine) { glow.hidden = true; return; }
+  var gx = window.innerWidth / 2, gy = window.innerHeight / 3, tx = gx, ty = gy;
+  window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  (function follow() {
+    gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+    glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
+    requestAnimationFrame(follow);
+  })();
+  document.querySelectorAll('.panel, .doc, .steps li').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--rx', (-y * 9).toFixed(2) + 'deg');
+      el.style.setProperty('--ry', (x * 11).toFixed(2) + 'deg');
+      el.classList.add('tilting');
+    });
+    el.addEventListener('pointerleave', function () { el.classList.remove('tilting'); });
+  });
+})();
+</script>
+<script>
+(function () {
+  var calm =window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* index children so they can animate one after another */
+  document.querySelectorAll('.stagger').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (el, i) { el.style.setProperty('--n', Math.min(i, 7)); });
+  });
+  document.querySelectorAll('.flow').forEach(function (f) {
+    Array.prototype.forEach.call(f.children, function (li, i) { li.style.setProperty('--i', i); });
+  });
+
+  /* scroll progress bar */
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(y / h, 1) : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  function mark(name) {
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  mark('home');
+
+  if ('IntersectionObserver' in window) {
+    /* highlight the menu item of the section on screen */
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.view').forEach(function (v) { spy.observe(v); });
+
+    /* reveal content as it scrolls into view */
+    if (!calm) {
+      document.querySelectorAll('.stagger > *, .sec-head, .group, .group-note, .note, .client-top, .doc').forEach(function (el) { el.classList.add('reveal'); });
+      document.documentElement.classList.add('js');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    }
+  }
+
+  /* typing headline */
+  if (calm) return;
+  var typed = document.getElementById('typed');
+  var words = ['online stores', 'cloud deployments', 'CI/CD pipelines', 'business websites'];
+  var w = 0, n = words[0].length, del = true;
+  function tick() {
+    var word = words[w];
+    if (del) {
+      n--; typed.textContent = word.slice(0, n);
+      if (n === 0) { del = false; w = (w + 1) % words.length; return setTimeout(tick, 350); }
+      return setTimeout(tick, 40);
+    }
+    n++; typed.textContent = word.slice(0, n);
+    if (n === word.length) { del = true; return setTimeout(tick, 1700); }
+    setTimeout(tick, 80);
+  }
+  setTimeout(tick, 2200);
+})();
+
+/* proof documents: select to enlarge */
+(function () {
+  var viewer = document.getElementById('viewer');
+  var img = document.getElementById('viewer-img');
+  var title = document.getElementById('viewer-title');
+  var closeBtn = document.getElementById('viewer-close');
+  var last = null;
+  function close() { viewer.hidden = true; img.removeAttribute('src'); if (last) last.focus(); }
+  document.querySelectorAll('.doc').forEach(function (d) {
+    d.addEventListener('click', function () {
+      last = d;
+      img.src = d.getAttribute('data-full');
+      img.alt = d.getAttribute('data-title');
+      title.textContent = d.getAttribute('data-title');
+      viewer.hidden = false;
+      closeBtn.focus();
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('viewer-body')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !viewer.hidden) close(); });
+})();
+
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    var text = el.textContent.trim();
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    }
+    try { navigator.clipboard.writeText(text).then(done, selectIt); } catch (e) { selectIt(); }
+  });
+});
+</script>
+
 </body>
 </html>
